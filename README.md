@@ -48,3 +48,11 @@ go build ./...
 go vet ./...
 go test ./... -count=1
 ```
+
+## 交付物与验收
+
+- 实现：`audit_chain_splicer.go`（包 `task`，`AuditChainSplicer` 全部公开入口）。
+- 验收演示：`cmd/acceptance/main.go`，覆盖 300 条乱序追加零断点核验、重复序号（含跨批）、`MarkBreak`/`FillGap` 缺口清单、悬挂上限转断点与快照恢复一致性；运行 `go run ./cmd/acceptance`。
+- 一键验收：`bash scripts/acceptance.sh`（构建 + vet + 15 条用例 `-v` + 演示，日志落 `artifacts/`）。
+- 链头推进与断点标记写入顺序说明：`CHAIN_WRITE_ORDER.md`（一页）。
+- 本次实测结果：`artifacts/acceptance-summary.md` 与原始输出 `artifacts/acceptance-report.txt`、`artifacts/go-test-15.log`。
