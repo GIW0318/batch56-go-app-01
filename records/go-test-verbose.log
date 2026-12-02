@@ -1,0 +1,53 @@
+?   	gsb/batch56-go-app-calendar-10	[no test files]
+=== RUN   TestSpecExpireMirrorsRevoke
+--- PASS: TestSpecExpireMirrorsRevoke (0.00s)
+=== RUN   TestSpecMultiGrantWidestBinding
+--- PASS: TestSpecMultiGrantWidestBinding (0.00s)
+=== RUN   TestSpecSameTripleRegrantAdvancesVersion
+--- PASS: TestSpecSameTripleRegrantAdvancesVersion (0.00s)
+=== RUN   TestSpecExportSnapshotIsDetached
+--- PASS: TestSpecExportSnapshotIsDetached (0.00s)
+=== RUN   TestSpecViewNotFoundAndDenialCodes
+--- PASS: TestSpecViewNotFoundAndDenialCodes (0.00s)
+=== RUN   TestSpecSubshareChainNarrowingAndSourceRecord
+--- PASS: TestSpecSubshareChainNarrowingAndSourceRecord (0.00s)
+=== RUN   TestSpecGrantLimitIncludesSubshareRecords
+--- PASS: TestSpecGrantLimitIncludesSubshareRecords (0.00s)
+=== RUN   TestSpecAuditThreePagesRegression
+--- PASS: TestSpecAuditThreePagesRegression (0.00s)
+=== RUN   TestSpecConcurrentGrantQueryRace
+--- PASS: TestSpecConcurrentGrantQueryRace (0.01s)
+=== RUN   TestSpecConcurrentRevokeIsolation
+--- PASS: TestSpecConcurrentRevokeIsolation (0.00s)
+=== RUN   TestCreateCalendarValidation
+--- PASS: TestCreateCalendarValidation (0.00s)
+=== RUN   TestAddEventValidation
+--- PASS: TestAddEventValidation (0.00s)
+=== RUN   TestGrantShareValidation
+--- PASS: TestGrantShareValidation (0.00s)
+=== RUN   TestCheckVisibilityNoGrantThenRevoked
+--- PASS: TestCheckVisibilityNoGrantThenRevoked (0.00s)
+=== RUN   TestBusyGranularityHidesTitleAndDetails
+--- PASS: TestBusyGranularityHidesTitleAndDetails (0.00s)
+=== RUN   TestTitleGranularityShowsTitleOnly
+--- PASS: TestTitleGranularityShowsTitleOnly (0.00s)
+=== RUN   TestDetailsGranularityShowsAllFields
+--- PASS: TestDetailsGranularityShowsAllFields (0.00s)
+=== RUN   TestNewGrantInvalidatesIssuedView
+--- PASS: TestNewGrantInvalidatesIssuedView (0.00s)
+=== RUN   TestRevokeInvalidatesIssuedView
+--- PASS: TestRevokeInvalidatesIssuedView (0.00s)
+=== RUN   TestReissueAfterRevokeIsRejected
+--- PASS: TestReissueAfterRevokeIsRejected (0.00s)
+=== RUN   TestReissueAfterRegrantSucceeds
+--- PASS: TestReissueAfterRegrantSucceeds (0.00s)
+=== RUN   TestSubshareGranularityAmplificationRejected
+--- PASS: TestSubshareGranularityAmplificationRejected (0.00s)
+=== RUN   TestSubshareRoleAmplificationRejected
+--- PASS: TestSubshareRoleAmplificationRejected (0.00s)
+=== RUN   TestSubshareRequiresActiveSourceGrant
+--- PASS: TestSubshareRequiresActiveSourceGrant (0.00s)
+=== RUN   TestGrantLimitPerCalendar
+--- PASS: TestGrantLimitPerCalendar (0.00s)
+PASS
+ok  	gsb/batch56-go-app-calendar-10/tests	0.013s
