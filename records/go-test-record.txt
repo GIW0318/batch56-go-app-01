@@ -1,0 +1,60 @@
+### captured at (Asia/Shanghai): 2026-12-03T03:37:29+08:00
+### host: Linux CHINAMI-BDKQJLG 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+### go: go version go1.23.4 linux/amd64
+
+===== gofmt -l . (no output means formatted) =====
+gofmt OK
+
+===== go vet ./... =====
+go vet OK
+
+===== go build ./... =====
+go build OK
+
+===== go test ./... -count=1 =====
+?   	gsb/batch56-go-app-filevault-06	[no test files]
+?   	gsb/batch56-go-app-filevault-06/verify/quota_flow	[no test files]
+ok  	gsb/batch56-go-app-filevault-06/tests	0.002s
+
+===== go test ./... -v -count=1 =====
+?   	gsb/batch56-go-app-filevault-06	[no test files]
+?   	gsb/batch56-go-app-filevault-06/verify/quota_flow	[no test files]
+=== RUN   TestNewLedgerRejectsInvalidConfig
+--- PASS: TestNewLedgerRejectsInvalidConfig (0.00s)
+=== RUN   TestAddObjectRejectsMissingParent
+--- PASS: TestAddObjectRejectsMissingParent (0.00s)
+=== RUN   TestAddObjectRejectsQuotaExceed
+--- PASS: TestAddObjectRejectsQuotaExceed (0.00s)
+=== RUN   TestMoveToTrashKeepsQuotaUsed
+--- PASS: TestMoveToTrashKeepsQuotaUsed (0.00s)
+=== RUN   TestMoveToTrashRejectsOversizedBatch
+--- PASS: TestMoveToTrashRejectsOversizedBatch (0.00s)
+=== RUN   TestMoveToTrashRejectsUnknownObject
+--- PASS: TestMoveToTrashRejectsUnknownObject (0.00s)
+=== RUN   TestPurgeReleasesQuotaOnce
+--- PASS: TestPurgeReleasesQuotaOnce (0.00s)
+=== RUN   TestPurgeBatchIsIdempotent
+--- PASS: TestPurgeBatchIsIdempotent (0.00s)
+=== RUN   TestRestoreRebuildsDeletedParent
+--- PASS: TestRestoreRebuildsDeletedParent (0.00s)
+=== RUN   TestRestoreRejectsUnknownObject
+--- PASS: TestRestoreRejectsUnknownObject (0.00s)
+=== RUN   TestRestoreRejectsPurgedObject
+--- PASS: TestRestoreRejectsPurgedObject (0.00s)
+=== RUN   TestRestoreRejectsExpiredBatch
+--- PASS: TestRestoreRejectsExpiredBatch (0.00s)
+=== RUN   TestExpireBatchOnlyDueBatchesNotMerged
+--- PASS: TestExpireBatchOnlyDueBatchesNotMerged (0.00s)
+=== RUN   TestListTrashSortedByBatchAndObject
+--- PASS: TestListTrashSortedByBatchAndObject (0.00s)
+=== RUN   TestQuotaStateBreakdown
+--- PASS: TestQuotaStateBreakdown (0.00s)
+PASS
+ok  	gsb/batch56-go-app-filevault-06/tests	0.003s
+
+===== go test ./... -race -count=1 =====
+?   	gsb/batch56-go-app-filevault-06	[no test files]
+?   	gsb/batch56-go-app-filevault-06/verify/quota_flow	[no test files]
+ok  	gsb/batch56-go-app-filevault-06/tests	1.012s
+
+ALL_CHECK_COMMANDS_PASSED
