@@ -57,3 +57,18 @@ go test ./...
 - `go vet ./...` 静态检查
 - `gofmt -l .` 应无输出
 - `go test ./... -count=1` 运行 `tests/` 下的 15 条用例
+
+## 实现与交付说明
+
+- 核心实现：`calendar_reminder_delivery.go`（包 `task`）。提醒键为 `CR1|<事件号>|<发生时刻 UTC RFC3339Nano>|<提前量 Duration>|<接收人>`，四元组确定键；事件号/接收人字段做分隔符转义，`ExplainKey` 可还原。
+- 状态机：`pending → delivering → delivered`，失败可回 `pending` 重试；尝试次数达 `maxAttempts` 或失败时刻越过发生时刻即终态 `voided`，取消/改期批量作废覆盖 `pending` 与 `delivering`（投递途中按“未成功投递”唯一口径随批作废，迟到 Ack/Fail 被拒）。
+- 并发与一致性：全部入口共用同一把互斥锁，状态迁移、尝试次数、`DeliveryCount`、重复计数与快照替换均在临界区内完成；读取返回值拷贝，列表不会看到半更新。
+- 快照：`Snapshot`/`Restore` 使用带版本号的 JSON 整本导出（含键记录、顺序、事件计划、重复计数、成功总数与上限），恢复原子替换并校验；voided/delivered 不回退，pending 的 Attempts 与 FireAt 保留。
+- 扩展契约测试：`tests/ledger_contract_extra_test.go`（9 组）覆盖校验矩阵、键四元组与转义、重试窗口边界、上限即废、快照/恢复逐键一致、取消与改期交错（含投递途中）、并发 Fire 风暴、同 FireAt 按键排序。
+- 复盘材料：`REMINDER_LEDGER_REVIEW.md` 含“提醒键 / 投递状态 / 尝试次数”三栏流水样例与一次取消-改期交错核对记录（含快照重启核对与 18 项程序自检），由 `cmd/ledgerdemo` 调用真实实现生成：
+
+```
+go run ./cmd/ledgerdemo > REMINDER_LEDGER_REVIEW.md
+```
+
+- 完整校验：`go test ./... -count=1`、`go test ./tests/ -count=1 -race`、`go vet ./...`、`gofmt -l .` 均通过。
