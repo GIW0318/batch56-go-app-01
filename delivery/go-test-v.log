@@ -1,0 +1,52 @@
+?   	gsb/batch56-go-app-audit-08	[no test files]
+?   	gsb/batch56-go-app-audit-08/review	[no test files]
+=== RUN   TestEdgeResultIDContentAddressedAndOrderIndependent
+--- PASS: TestEdgeResultIDContentAddressedAndOrderIndependent (0.00s)
+=== RUN   TestEdgeReturnedSlicesAreCopies
+--- PASS: TestEdgeReturnedSlicesAreCopies (0.00s)
+=== RUN   TestEdgeReferenceValidation
+--- PASS: TestEdgeReferenceValidation (0.00s)
+=== RUN   TestEdgeSealLifecycleAndCoverage
+--- PASS: TestEdgeSealLifecycleAndCoverage (0.00s)
+=== RUN   TestEdgeGapRunsGroupByIngestInterval
+--- PASS: TestEdgeGapRunsGroupByIngestInterval (0.00s)
+=== RUN   TestEdgeExplainOrderSingleShard
+--- PASS: TestEdgeExplainOrderSingleShard (0.00s)
+=== RUN   TestEdgeLimitsBoundaryAndHardStop
+--- PASS: TestEdgeLimitsBoundaryAndHardStop (0.00s)
+=== RUN   TestEdgeHandoverJiaYiBingScenario
+--- PASS: TestEdgeHandoverJiaYiBingScenario (0.00s)
+PASS
+ok  	gsb/batch56-go-app-audit-08/edgecheck	0.002s
+=== RUN   TestRegisterShardRejectsDuplicate
+--- PASS: TestRegisterShardRejectsDuplicate (0.00s)
+=== RUN   TestAppendEntryAssignsSequences
+--- PASS: TestAppendEntryAssignsSequences (0.00s)
+=== RUN   TestListShardsReportsCounts
+--- PASS: TestListShardsReportsCounts (0.00s)
+=== RUN   TestSealSegmentCapturesHeadTail
+--- PASS: TestSealSegmentCapturesHeadTail (0.00s)
+=== RUN   TestGetCoverageMergesSealedRanges
+--- PASS: TestGetCoverageMergesSealedRanges (0.00s)
+=== RUN   TestMergeCompleteResultOrdersByIngest
+--- PASS: TestMergeCompleteResultOrdersByIngest (0.00s)
+=== RUN   TestMergeRejectsUnsealedSegment
+--- PASS: TestMergeRejectsUnsealedSegment (0.00s)
+=== RUN   TestMergeRejectsTamperedDigest
+--- PASS: TestMergeRejectsTamperedDigest (0.00s)
+=== RUN   TestMergeMarksMissingShard
+--- PASS: TestMergeMarksMissingShard (0.00s)
+=== RUN   TestMergeMarksMissingSegment
+--- PASS: TestMergeMarksMissingSegment (0.00s)
+=== RUN   TestMergeEnforcesSegmentLimit
+--- PASS: TestMergeEnforcesSegmentLimit (0.00s)
+=== RUN   TestMergeEnforcesEntryLimit
+--- PASS: TestMergeEnforcesEntryLimit (0.00s)
+=== RUN   TestReplayMergeReturnsCompleteCoverage
+--- PASS: TestReplayMergeReturnsCompleteCoverage (0.00s)
+=== RUN   TestExplainOrderReportsIngestSequence
+--- PASS: TestExplainOrderReportsIngestSequence (0.00s)
+=== RUN   TestMergeRejectsUnknownShardRef
+--- PASS: TestMergeRejectsUnknownShardRef (0.00s)
+PASS
+ok  	gsb/batch56-go-app-audit-08/tests	0.003s

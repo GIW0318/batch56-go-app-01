@@ -1,0 +1,23 @@
+review report written to audit_shard_merger_review.md
+merge result id : res-38d4ee1854bdf5484b18970d2571bb79
+reordered id    : res-38d4ee1854bdf5484b18970d2571bb79
+replay id       : res-38d4ee1854bdf5484b18970d2571bb79
+complete=false entries=62 gaps=1
+gap: missing_shard bing ingest 53..60
+check: PASS  主合并结果标记为不完整（丙片缺失）
+check: PASS  实际条目数=62（甲40+乙22），实际=62
+check: PASS  唯一缺口 = [{Kind:missing_shard ShardID:bing FromIngest:53 ToIngest:60}]，期望 {Kind:missing_shard ShardID:bing FromIngest:53 ToIngest:60}
+check: PASS  ListGaps 与结果内缺口一致
+check: PASS  原序/段序打乱/Replay 三者 ResultID 相同
+check: PASS  两次合并与重放的条目顺序完全一致
+check: PASS  重放缺口清单不漂移
+check: PASS  跨片同刻对按入链序：Y-001(ing1) 在 J-001(ing2) 之前
+check: PASS  旧口径(时间+分片号)同刻对翻转：J-001 第1位、Y-001 第2位
+check: PASS  篡改 ResultEntries/ListGaps 副本不影响已存结果与重放
+check: PASS  ExplainOrder = {Strategy:ingest_sequence EntryCount:62 FirstIngest:1 LastIngest:70 CrossShard:true}
+check: PASS  未封子区间被引用 -> ErrSegmentNotSealed（实际：segment is not sealed）
+check: PASS  首尾摘要不符 -> ErrSegmentDigestMismatch（实际：segment digest mismatch）
+check: PASS  同段重复引用 -> ErrDuplicateSegment（实际：duplicate segment reference）
+check: PASS  段数硬顶超限 -> ErrMergeTooLarge 且不做部分合并（实际：merge exceeds its limit）
+check: PASS  丙片段纳入后全量合并 Complete=true、70 条、无缺口
+check: PASS  目标区间/段集合不同 -> 结果标识不同
