@@ -1,0 +1,17 @@
+# Quality checks for gsb/batch56-go-app-payment-08
+# date: 2026-12-03 04:03:01 CST
+# go: go version go1.23.4 linux/amd64
+
+## go build ./...
+build_exit=0
+
+## go vet ./...
+vet_exit=0
+
+## gofmt -l . (empty = clean)
+gofmt_list_exit=0
+
+## go test -race ./... -count=1
+ok  	gsb/batch56-go-app-payment-08	1.014s
+ok  	gsb/batch56-go-app-payment-08/tests	1.010s
+race_exit=0

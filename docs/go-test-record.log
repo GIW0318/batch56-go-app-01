@@ -1,0 +1,72 @@
+==============================================================
+ go test ./... -count=1 -v  (archived record)
+ module: gsb/batch56-go-app-payment-08
+ date:   2026-12-03 04:03:00 CST
+ go:     go version go1.23.4 linux/amd64
+ host:   Linux CHINAMI-BDKQJLG 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+ note:   15 required cases under tests/ + 9 supplementary root-package cases
+==============================================================
+=== RUN   TestSpecConfigBoundaries
+--- PASS: TestSpecConfigBoundaries (0.00s)
+=== RUN   TestSpecAmountLedgerRestoresOnlyAfterChannelFailure
+--- PASS: TestSpecAmountLedgerRestoresOnlyAfterChannelFailure (0.00s)
+=== RUN   TestSpecDoubleSuccessCannotExceedOriginalAmount
+--- PASS: TestSpecDoubleSuccessCannotExceedOriginalAmount (0.00s)
+=== RUN   TestSpecQueryInconclusiveAtCapGoesManual
+--- PASS: TestSpecQueryInconclusiveAtCapGoesManual (0.00s)
+=== RUN   TestSpecReturnedValuesAreCopies
+--- PASS: TestSpecReturnedValuesAreCopies (0.00s)
+=== RUN   TestSpecReconcileIsStableAndCarriesLocalChannelStates
+--- PASS: TestSpecReconcileIsStableAndCarriesLocalChannelStates (0.00s)
+=== RUN   TestSpecListExhaustedKeepsSubmissionOrder
+--- PASS: TestSpecListExhaustedKeepsSubmissionOrder (0.00s)
+=== RUN   TestSpecReportUnknownAttemptAndCrossRefundIsolation
+--- PASS: TestSpecReportUnknownAttemptAndCrossRefundIsolation (0.00s)
+=== RUN   TestRetrospectiveTimelines
+    payment_refund_retry_spec_test.go:278: RETRO section=01 submit order={RefundID:RF-20261203-01 OrderID:ORD-20261203-7781 Channel:wechat Amount:50000 State:executing ManualReason: ChannelTerminal: AttemptCount:1} attempt={AttemptID:att-RF-20261203-01-1 RefundID:RF-20261203-01 Seq:1 State:initiated ChannelCode: Classification: CreatedAt:1796234400000 SettledAt:0 NextRetryAt:0}
+    payment_refund_retry_spec_test.go:283: RETRO section=01 report seq=1 code=timeout class=unknown state=unknown_result
+    payment_refund_retry_spec_test.go:295: RETRO section=01 query order.state=succeeded terminal=success reconcile={RefundID:RF-20261203-01 Terminal:success Discrepancies:[{AttemptID:att-RF-20261203-01-1 LocalState:unknown_result ChannelState:success Reason:channel terminal success overrides local attempt state unknown_result}]}
+    payment_refund_retry_spec_test.go:297: RETRO section=01 row seq=1 code="timeout" class=unknown nextAt=0 state=confirmed_success
+    payment_refund_retry_spec_test.go:315: RETRO section=02 submit={RefundID:RF-20261203-02 OrderID:ORD-20261203-7782 Channel:alipay Amount:12800 State:executing ManualReason: ChannelTerminal: AttemptCount:1} report={AttemptID:att-RF-20261203-02-1 RefundID:RF-20261203-02 Seq:1 State:failed_permanent ChannelCode:account_closed Classification:permanent CreatedAt:1796234460000 SettledAt:0 NextRetryAt:0} order={RefundID:RF-20261203-02 OrderID:ORD-20261203-7782 Channel:alipay Amount:12800 State:manual ManualReason:channel code "account_closed" classified as permanent failure; refund handed to manual handling ChannelTerminal: AttemptCount:1}
+    payment_refund_retry_spec_test.go:320: RETRO section=02 row seq=1 code="account_closed" class=permanent nextAt=0 state=failed_permanent
+    payment_refund_retry_spec_test.go:341: RETRO section=03 duplicate reports same id=true states=failed_retryable/failed_retryable attemptCount=1
+    payment_refund_retry_spec_test.go:360: RETRO section=03 planA={RefundID:RF-20261203-03 AttemptID:att-RF-20261203-03-2 Seq:2 ScheduledAt:1796234522500 Delay:1000} planB={RefundID:RF-20261203-03 AttemptID:att-RF-20261203-03-3 Seq:3 ScheduledAt:1796234524600 Delay:2000} finalReport={AttemptID:att-RF-20261203-03-3 RefundID:RF-20261203-03 Seq:3 State:confirmed_success ChannelCode: Classification: CreatedAt:1796234522600 SettledAt:1796234524700 NextRetryAt:1796234524600} order={RefundID:RF-20261203-03 OrderID:ORD-20261203-7783 Channel:wechat Amount:39900 State:succeeded ManualReason: ChannelTerminal:success AttemptCount:3} reconcile={RefundID:RF-20261203-03 Terminal:success Discrepancies:[{AttemptID:att-RF-20261203-03-3 LocalState:initiated ChannelState:success Reason:channel terminal success overrides local attempt state initiated}]}
+    payment_refund_retry_spec_test.go:362: RETRO section=03 row seq=1 code="rate_limited" class=retryable nextAt=1796234522500 state=failed_retryable
+    payment_refund_retry_spec_test.go:362: RETRO section=03 row seq=2 code="channel_busy" class=retryable nextAt=1796234524600 state=failed_retryable
+    payment_refund_retry_spec_test.go:362: RETRO section=03 row seq=3 code="" class= nextAt=1796234524600 state=confirmed_success
+--- PASS: TestRetrospectiveTimelines (0.00s)
+PASS
+ok  	gsb/batch56-go-app-payment-08	0.002s
+=== RUN   TestNewRejectsInvalidConfig
+--- PASS: TestNewRejectsInvalidConfig (0.00s)
+=== RUN   TestSubmitRefundCreatesFirstAttempt
+--- PASS: TestSubmitRefundCreatesFirstAttempt (0.00s)
+=== RUN   TestSubmitRefundRejectsInvalid
+--- PASS: TestSubmitRefundRejectsInvalid (0.00s)
+=== RUN   TestClassifyFailureGroupsChannelCodes
+--- PASS: TestClassifyFailureGroupsChannelCodes (0.00s)
+=== RUN   TestTimeoutOutcomeIsUnknownAndBlocksRetry
+--- PASS: TestTimeoutOutcomeIsUnknownAndBlocksRetry (0.00s)
+=== RUN   TestQuerySuccessSettlesRefund
+--- PASS: TestQuerySuccessSettlesRefund (0.00s)
+=== RUN   TestQueryTerminalOverridesLocalRetryRecord
+--- PASS: TestQueryTerminalOverridesLocalRetryRecord (0.00s)
+=== RUN   TestPermanentFailureGoesManual
+--- PASS: TestPermanentFailureGoesManual (0.00s)
+=== RUN   TestRetryLadderUsesFixedDelays
+--- PASS: TestRetryLadderUsesFixedDelays (0.00s)
+=== RUN   TestAttemptCapExhaustsAndGoesManual
+--- PASS: TestAttemptCapExhaustsAndGoesManual (0.00s)
+=== RUN   TestManualTakeoverBlocksRetry
+--- PASS: TestManualTakeoverBlocksRetry (0.00s)
+=== RUN   TestDuplicateOutcomeReportKeepsOneAttempt
+--- PASS: TestDuplicateOutcomeReportKeepsOneAttempt (0.00s)
+=== RUN   TestConflictingReportAfterSettleRejected
+--- PASS: TestConflictingReportAfterSettleRejected (0.00s)
+=== RUN   TestCapAttemptsReportsUsage
+--- PASS: TestCapAttemptsReportsUsage (0.00s)
+=== RUN   TestReconcileWithoutTerminalFails
+--- PASS: TestReconcileWithoutTerminalFails (0.00s)
+PASS
+ok  	gsb/batch56-go-app-payment-08/tests	0.003s
+GO_TEST_VERBOSE_EXIT=0
