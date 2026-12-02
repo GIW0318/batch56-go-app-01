@@ -1,0 +1,11 @@
+# 场景一：两到达一未到，合流必须拒绝（ErrJoinNotReady）
+
+命令: go test ./tests/ -run TestJoinBlockedWhileBranchPending -v
+日期: 2026-12-03 02:06:53 CST
+
+```
+=== RUN   TestJoinBlockedWhileBranchPending
+--- PASS: TestJoinBlockedWhileBranchPending (0.00s)
+PASS
+ok  	gsb/batch56-go-app-workflow-07/tests	0.002s
+```

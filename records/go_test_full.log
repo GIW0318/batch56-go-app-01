@@ -1,0 +1,40 @@
+# go test ./... 全量跑测记录
+
+日期: 2026-12-03 02:06:53 CST
+Go: go version go1.23.4 linux/amd64
+
+```
+?   	gsb/batch56-go-app-workflow-07	[no test files]
+=== RUN   TestForkCreatesWaitingBranches
+--- PASS: TestForkCreatesWaitingBranches (0.00s)
+=== RUN   TestForkRejectsInvalidSets
+--- PASS: TestForkRejectsInvalidSets (0.00s)
+=== RUN   TestStartBranchMovesToRunning
+--- PASS: TestStartBranchMovesToRunning (0.00s)
+=== RUN   TestArriveRecordsArrival
+--- PASS: TestArriveRecordsArrival (0.00s)
+=== RUN   TestDuplicateArriveCountsOnce
+--- PASS: TestDuplicateArriveCountsOnce (0.00s)
+=== RUN   TestSkipBeforeStartByInitiator
+--- PASS: TestSkipBeforeStartByInitiator (0.00s)
+=== RUN   TestSkipAfterStartRejected
+--- PASS: TestSkipAfterStartRejected (0.00s)
+=== RUN   TestSkipByNonInitiatorRejected
+--- PASS: TestSkipByNonInitiatorRejected (0.00s)
+=== RUN   TestJoinBlockedWhileBranchPending
+--- PASS: TestJoinBlockedWhileBranchPending (0.00s)
+=== RUN   TestJoinAdvancesWhenAllArrived
+--- PASS: TestJoinAdvancesWhenAllArrived (0.00s)
+=== RUN   TestJoinAdvancesWithArrivedAndSkipped
+--- PASS: TestJoinAdvancesWithArrivedAndSkipped (0.00s)
+=== RUN   TestJoinTwiceRejected
+--- PASS: TestJoinTwiceRejected (0.00s)
+=== RUN   TestFailBranchAbortBlocksJoin
+--- PASS: TestFailBranchAbortBlocksJoin (0.00s)
+=== RUN   TestExplainJoinReportsCounts
+--- PASS: TestExplainJoinReportsCounts (0.00s)
+=== RUN   TestSealForkRejectsSecondSeal
+--- PASS: TestSealForkRejectsSecondSeal (0.00s)
+PASS
+ok  	gsb/batch56-go-app-workflow-07/tests	(cached)
+```

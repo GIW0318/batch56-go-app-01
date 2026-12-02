@@ -1,0 +1,11 @@
+# 场景二：分支开始后补录跳过声明，必须拒绝（ErrBranchStarted）
+
+命令: go test ./tests/ -run TestSkipAfterStartRejected -v
+日期: 2026-12-03 02:06:53 CST
+
+```
+=== RUN   TestSkipAfterStartRejected
+--- PASS: TestSkipAfterStartRejected (0.00s)
+PASS
+ok  	gsb/batch56-go-app-workflow-07/tests	0.002s
+```
