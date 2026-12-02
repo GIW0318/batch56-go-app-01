@@ -1,0 +1,54 @@
+?   	gsb/batch56-go-app-filevault-05	[no test files]
+?   	gsb/batch56-go-app-filevault-05/cmd/diffsample	[no test files]
+=== RUN   TestExtraContentAndIdentityValidation
+--- PASS: TestExtraContentAndIdentityValidation (0.00s)
+=== RUN   TestExtraReferencePinUnpinLifecycle
+--- PASS: TestExtraReferencePinUnpinLifecycle (0.00s)
+=== RUN   TestExtraDiffOrientationSortedAndRemoval
+--- PASS: TestExtraDiffOrientationSortedAndRemoval (0.00s)
+=== RUN   TestExtraCapBoundaryAndExclusionCount
+--- PASS: TestExtraCapBoundaryAndExclusionCount (0.00s)
+=== RUN   TestExtraPlanLifecycleAndIrreversibility
+--- PASS: TestExtraPlanLifecycleAndIrreversibility (0.00s)
+=== RUN   TestExtraSecondRoundChain
+--- PASS: TestExtraSecondRoundChain (0.00s)
+=== RUN   TestExtraPlanHandleMutationIsolation
+--- PASS: TestExtraPlanHandleMutationIsolation (0.00s)
+=== RUN   TestExtraConcurrentReadsWritesCompaction
+--- PASS: TestExtraConcurrentReadsWritesCompaction (0.00s)
+=== RUN   TestExtraConcurrentReadersAcrossRounds
+--- PASS: TestExtraConcurrentReadersAcrossRounds (0.00s)
+PASS
+ok  	gsb/batch56-go-app-filevault-05/extracheck	0.006s
+=== RUN   TestCompactMergesVersionsIntoBaseline
+--- PASS: TestCompactMergesVersionsIntoBaseline (0.00s)
+=== RUN   TestResolveActiveVersionOriginalView
+--- PASS: TestResolveActiveVersionOriginalView (0.00s)
+=== RUN   TestPinnedVersionExcludedFromPlan
+--- PASS: TestPinnedVersionExcludedFromPlan (0.00s)
+=== RUN   TestReferencedVersionExcludedFromPlan
+--- PASS: TestReferencedVersionExcludedFromPlan (0.00s)
+=== RUN   TestPlanRejectsTooManyVersions
+--- PASS: TestPlanRejectsTooManyVersions (0.00s)
+=== RUN   TestPlanRejectsTooFewAfterExclusion
+--- PASS: TestPlanRejectsTooFewAfterExclusion (0.00s)
+=== RUN   TestPlanRejectsNonContiguousInput
+--- PASS: TestPlanRejectsNonContiguousInput (0.00s)
+=== RUN   TestPlanRejectsCompactedVersion
+--- PASS: TestPlanRejectsCompactedVersion (0.00s)
+=== RUN   TestAbortCompactionKeepsVersionsActive
+--- PASS: TestAbortCompactionKeepsVersionsActive (0.00s)
+=== RUN   TestDiffSummaryReportsChangedKeys
+--- PASS: TestDiffSummaryReportsChangedKeys (0.00s)
+=== RUN   TestDiffSummaryOnActiveVersionRejected
+--- PASS: TestDiffSummaryOnActiveVersionRejected (0.00s)
+=== RUN   TestAddVersionAfterCompactionIsIndependent
+--- PASS: TestAddVersionAfterCompactionIsIndependent (0.00s)
+=== RUN   TestUnknownVersionRejected
+--- PASS: TestUnknownVersionRejected (0.00s)
+=== RUN   TestConcurrentResolveDuringCompaction
+--- PASS: TestConcurrentResolveDuringCompaction (0.00s)
+=== RUN   TestCompactUnknownPlanRejected
+--- PASS: TestCompactUnknownPlanRejected (0.00s)
+PASS
+ok  	gsb/batch56-go-app-filevault-05/tests	0.003s

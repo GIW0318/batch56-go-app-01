@@ -1,0 +1,76 @@
+==================================================================
+ FilevaultVersionCompactor 差异摘要样例（真实 API 运行输出）
+==================================================================
+
+[1] 写入连续小版本（内容均为 key=value 行）
+  - cfg-2026-05  seq=1  三个月前法务调阅的旧号（仍含已废弃的 legacy_wipe）
+        retention_days=90
+        audit_log=off
+        storage_class=standard
+        legacy_wipe=enabled
+  - cfg-2026-06  seq=2  合规收紧：留存 180 天、开启审计、移除 legacy_wipe
+        retention_days=180
+        audit_log=on
+        storage_class=standard
+  - cfg-2026-07  seq=3  迁移冰川存储并开启指标
+        retention_days=365
+        audit_log=on
+        storage_class=glacier
+        metrics=on
+  - cfg-2026-08  seq=4  最新小版本：基线内容取序号最大的候选
+        retention_days=365
+        audit_log=on
+        storage_class=glacier
+        metrics=on
+        legal_hold=false
+        region=cn-east
+
+[2] 生成收敛计划（连续段，候选按序号升序）
+  plan.ID       = plan-1
+  baseline.ID   = baseline-1 (基线内容 = 序号最大候选 cfg-2026-08 的内容)
+  plan.Versions = [cfg-2026-05 cfg-2026-06 cfg-2026-07 cfg-2026-08]
+
+[3] 执行收敛（不可逆；计划随即关闭）
+  result.PlanID     = plan-1
+  result.BaselineID = baseline-1
+  result.Compacted  = [cfg-2026-05 cfg-2026-06 cfg-2026-07 cfg-2026-08] (Total=4)
+
+[4] ListCompacted：旧号 -> 基线身份（按版本序号升序）
+  seq=1   cfg-2026-05  -> baseline-1
+  seq=2   cfg-2026-06  -> baseline-1
+  seq=3   cfg-2026-07  -> baseline-1
+  seq=4   cfg-2026-08  -> baseline-1
+
+[5] DiffSummary：每个旧版本相对基线的键差异（字典序稳定）
+  -- cfg-2026-05  vs  baseline baseline-1
+       changed(同键异值): [audit_log retention_days storage_class]
+       added  (基线有/旧版无): [legal_hold metrics region]
+       removed(旧版有/基线无): [legacy_wipe]
+  -- cfg-2026-06  vs  baseline baseline-1
+       changed(同键异值): [retention_days storage_class]
+       added  (基线有/旧版无): [legal_hold metrics region]
+       removed(旧版有/基线无): []
+  -- cfg-2026-07  vs  baseline baseline-1
+       changed(同键异值): []
+       added  (基线有/旧版无): [legal_hold region]
+       removed(旧版有/基线无): []
+  -- cfg-2026-08  vs  baseline baseline-1
+       changed(同键异值): []
+       added  (基线有/旧版无): []
+       removed(旧版有/基线无): []
+
+[6] 法务按三个月前旧号 cfg-2026-05 调阅：旧号等价读取
+  ResolveResult{VersionID: "cfg-2026-05", View: "compacted", BaselineID: "baseline-1"}
+  返回内容（与当初写入逐字等价，不是最新基线）：
+        retention_days=90
+        audit_log=off
+        storage_class=standard
+        legacy_wipe=enabled
+
+[7] 护栏自检：钉住/外部引用不参与收敛；中止不改状态
+  输入 [g1 g2 g3 g4]，g2 已钉住、g3 有外部引用 -> 候选 [g1 g4]（保护版本静默排除）
+  计划 plan-1 已中止 -> 再次 Compact 返回 ErrPlanClosed；钉住的 g2 与被引用的 g3 仍为 original 视图、原内容可读
+
+==================================================================
+ SAMPLE_OK: 收敛可解释、不可逆，旧号可等价读取，护栏生效
+==================================================================

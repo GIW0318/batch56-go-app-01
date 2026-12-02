@@ -1,0 +1,18 @@
+$ go test ./... -race -count=1
+?   	gsb/batch56-go-app-filevault-05	[no test files]
+?   	gsb/batch56-go-app-filevault-05/cmd/diffsample	[no test files]
+ok  	gsb/batch56-go-app-filevault-05/extracheck	1.026s
+ok  	gsb/batch56-go-app-filevault-05/tests	1.012s
+exit=0
+
+$ go test ./tests/ -run TestConcurrentResolveDuringCompaction -race -count=100
+ok  	gsb/batch56-go-app-filevault-05/tests	1.041s
+exit=0
+
+$ go test ./extracheck/ -run TestExtraConcurrent -race -count=30
+ok  	gsb/batch56-go-app-filevault-05/extracheck	1.316s
+exit=0
+
+$ go test ./extracheck/ -race -count=10
+ok  	gsb/batch56-go-app-filevault-05/extracheck	1.128s
+exit=0

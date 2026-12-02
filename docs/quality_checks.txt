@@ -1,0 +1,17 @@
+$ go version
+go version go1.23.4 linux/amd64
+
+$ gofmt -l .
+(no files need formatting)
+
+$ go vet ./...
+vet: clean
+
+$ go build ./...
+build: ok
+
+$ go test ./... -count=1
+?   	gsb/batch56-go-app-filevault-05	[no test files]
+?   	gsb/batch56-go-app-filevault-05/cmd/diffsample	[no test files]
+ok  	gsb/batch56-go-app-filevault-05/extracheck	0.006s
+ok  	gsb/batch56-go-app-filevault-05/tests	0.003s
