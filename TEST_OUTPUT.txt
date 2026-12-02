@@ -1,0 +1,43 @@
+$ go test ./... -count=1 -v
+?   	gsb/batch56-go-app-workflow-04	[no test files]
+?   	gsb/batch56-go-app-workflow-04/cmd/replay	[no test files]
+=== RUN   TestStartInstanceValidatesInputs
+--- PASS: TestStartInstanceValidatesInputs (0.00s)
+=== RUN   TestWithdrawInvalidatesPendingTodos
+--- PASS: TestWithdrawInvalidatesPendingTodos (0.00s)
+=== RUN   TestWithdrawRejectsAfterAppliedDecision
+--- PASS: TestWithdrawRejectsAfterAppliedDecision (0.00s)
+=== RUN   TestWithdrawRejectsBadSeqAndNonInitiator
+--- PASS: TestWithdrawRejectsBadSeqAndNonInitiator (0.00s)
+=== RUN   TestDecideRejectsUnknownApproverAndBadInput
+--- PASS: TestDecideRejectsUnknownApproverAndBadInput (0.00s)
+=== RUN   TestDecisionWithLowerSeqOverturnsWithdraw
+--- PASS: TestDecisionWithLowerSeqOverturnsWithdraw (0.00s)
+=== RUN   TestDecisionWithHigherSeqRecordedAsConflict
+--- PASS: TestDecisionWithHigherSeqRecordedAsConflict (0.00s)
+=== RUN   TestResubmitCreatesNewInstance
+--- PASS: TestResubmitCreatesNewInstance (0.00s)
+=== RUN   TestResubmitRejectsDuplicateID
+--- PASS: TestResubmitRejectsDuplicateID (0.00s)
+=== RUN   TestResubmitLimitEnforced
+--- PASS: TestResubmitLimitEnforced (0.00s)
+=== RUN   TestLinkHistoryShowsOriginAndSuccessor
+--- PASS: TestLinkHistoryShowsOriginAndSuccessor (0.00s)
+=== RUN   TestSealWithdrawnFreezesInstance
+--- PASS: TestSealWithdrawnFreezesInstance (0.00s)
+=== RUN   TestExplainStateReportsEffectiveAction
+--- PASS: TestExplainStateReportsEffectiveAction (0.00s)
+=== RUN   TestGetSequenceCountsRegistrations
+--- PASS: TestGetSequenceCountsRegistrations (0.00s)
+=== RUN   TestConcurrentWithdrawAndDecisionResolveOnce
+--- PASS: TestConcurrentWithdrawAndDecisionResolveOnce (0.00s)
+PASS
+ok  	gsb/batch56-go-app-workflow-04/tests	0.003s
+
+$ go test -race ./... -count=1
+?   	gsb/batch56-go-app-workflow-04	[no test files]
+?   	gsb/batch56-go-app-workflow-04/cmd/replay	[no test files]
+ok  	gsb/batch56-go-app-workflow-04/tests	1.011s
+
+$ go run ./cmd/replay (stderr checks)
+replay exit=0
