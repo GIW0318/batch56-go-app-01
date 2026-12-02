@@ -52,4 +52,14 @@ go test ./...
 - `go build ./...` 构建全部包
 - `go vet ./...` 静态检查
 - `gofmt -l .` 应无输出
-- `go test ./... -count=1` 运行 `tests/` 下的 15 条用例
+- `go test ./... -count=1` 运行 `tests/` 下的 21 条用例
+
+值班台账与跑测留档：
+
+```
+go run ./cmd/case-ledger
+```
+
+命令按固定六列（案件、修订、理由族、举报条数、举报人数、前案）生成
+`artifacts/case-ledger.tsv`；最近一次构建、静态检查、单测与竞态测试记录见
+`artifacts/test-run.log`。
