@@ -1,0 +1,45 @@
+?   	gsb/batch56-go-app-survey-04	[no test files]
+=== RUN   TestEdgeMissingParentAnswerKeepsEntireBranchHidden
+--- PASS: TestEdgeMissingParentAnswerKeepsEntireBranchHidden (0.00s)
+=== RUN   TestEdgeDuplicateAnswersKeepLastOccurrence
+--- PASS: TestEdgeDuplicateAnswersKeepLastOccurrence (0.00s)
+=== RUN   TestEdgeReconciliationBranchChangeAlignment
+--- PASS: TestEdgeReconciliationBranchChangeAlignment (0.00s)
+=== RUN   TestEdgeUnknownAnswerRejectedBySubmit
+--- PASS: TestEdgeUnknownAnswerRejectedBySubmit (0.00s)
+=== RUN   TestEdgeDraftDiagnosticsLocateCycleAndMissing
+--- PASS: TestEdgeDraftDiagnosticsLocateCycleAndMissing (0.00s)
+=== RUN   TestEdgeVersionIsolationAndFailedResubmissionKeepsAccepted
+--- PASS: TestEdgeVersionIsolationAndFailedResubmissionKeepsAccepted (0.00s)
+=== RUN   TestAddQuestionRejectsInvalidAndDuplicate
+--- PASS: TestAddQuestionRejectsInvalidAndDuplicate (0.00s)
+=== RUN   TestAddQuestionAfterPublishRejected
+--- PASS: TestAddQuestionAfterPublishRejected (0.00s)
+=== RUN   TestPublishRequiresEntry
+--- PASS: TestPublishRequiresEntry (0.00s)
+=== RUN   TestPublishRejectsDanglingReference
+--- PASS: TestPublishRejectsDanglingReference (0.00s)
+=== RUN   TestPublishRejectsCycle
+--- PASS: TestPublishRejectsCycle (0.00s)
+=== RUN   TestResolveVisibilityFollowsGraph
+--- PASS: TestResolveVisibilityFollowsGraph (0.00s)
+=== RUN   TestValidateAnswersIgnoresHiddenAnswers
+--- PASS: TestValidateAnswersIgnoresHiddenAnswers (0.00s)
+=== RUN   TestValidateAnswersReportsMissingRequired
+--- PASS: TestValidateAnswersReportsMissingRequired (0.00s)
+=== RUN   TestSubmitAcceptedAndScoredOrder
+--- PASS: TestSubmitAcceptedAndScoredOrder (0.00s)
+=== RUN   TestHiddenAnswerNotScored
+--- PASS: TestHiddenAnswerNotScored (0.00s)
+=== RUN   TestExplainSkipNamesBlocker
+--- PASS: TestExplainSkipNamesBlocker (0.00s)
+=== RUN   TestResubmissionUsesLatestAnswer
+--- PASS: TestResubmissionUsesLatestAnswer (0.00s)
+=== RUN   TestGetVersionGraphReturnsCopy
+--- PASS: TestGetVersionGraphReturnsCopy (0.00s)
+=== RUN   TestListVisibleIgnoresUnknownAnswers
+--- PASS: TestListVisibleIgnoresUnknownAnswers (0.00s)
+=== RUN   TestConcurrentSubmissionsAreCounted
+--- PASS: TestConcurrentSubmissionsAreCounted (0.00s)
+PASS
+ok  	gsb/batch56-go-app-survey-04/tests	0.004s
