@@ -1,0 +1,55 @@
+$ go test ./... -count=1 -v
+?   	gsb/batch56-go-app-moderation-05	[no test files]
+=== RUN   TestModerationWaveBatchValidation
+--- PASS: TestModerationWaveBatchValidation (0.00s)
+=== RUN   TestEdgeAbortAndRestore
+--- PASS: TestEdgeAbortAndRestore (0.00s)
+=== RUN   TestEdgeRepeatAndRollback
+--- PASS: TestEdgeRepeatAndRollback (0.00s)
+=== RUN   TestEdgeApplyAndWaveDedup
+--- PASS: TestEdgeApplyAndWaveDedup (0.00s)
+=== RUN   TestEdgeConfirmRunRace
+--- PASS: TestEdgeConfirmRunRace (0.00s)
+=== RUN   TestEdgeAbortPreservesManualResult
+--- PASS: TestEdgeAbortPreservesManualResult (0.00s)
+=== RUN   TestEdgeSnapshotRestoresConfirmation
+--- PASS: TestEdgeSnapshotRestoresConfirmation (0.00s)
+=== RUN   TestCreateBatchRejectsEmptyID
+--- PASS: TestCreateBatchRejectsEmptyID (0.00s)
+=== RUN   TestCreateBatchRejectsEmptyItems
+--- PASS: TestCreateBatchRejectsEmptyItems (0.00s)
+=== RUN   TestWavesAreRiskOrdered
+--- PASS: TestWavesAreRiskOrdered (0.00s)
+=== RUN   TestFreezeLocksMembersAndNextBatch
+--- PASS: TestFreezeLocksMembersAndNextBatch (0.00s)
+=== RUN   TestRunWaveRejectsSkip
+--- PASS: TestRunWaveRejectsSkip (0.00s)
+=== RUN   TestRunLowRiskWaveAppliesMembers
+--- PASS: TestRunLowRiskWaveAppliesMembers (0.00s)
+=== RUN   TestHighRiskWaveNeedsConfirmation
+--- PASS: TestHighRiskWaveNeedsConfirmation (0.00s)
+=== RUN   TestConfirmThenRunHighRisk
+--- PASS: TestConfirmThenRunHighRisk (0.00s)
+=== RUN   TestConfirmLowRiskRejected
+--- PASS: TestConfirmLowRiskRejected (0.00s)
+=== RUN   TestAbortKeepsExecutedResults
+--- PASS: TestAbortKeepsExecutedResults (0.00s)
+=== RUN   TestRollbackLowRiskWave
+--- PASS: TestRollbackLowRiskWave (0.00s)
+=== RUN   TestRollbackHighRiskRejected
+--- PASS: TestRollbackHighRiskRejected (0.00s)
+=== RUN   TestApplyItemIsIdempotent
+--- PASS: TestApplyItemIsIdempotent (0.00s)
+=== RUN   TestApplyItemUnknownKey
+--- PASS: TestApplyItemUnknownKey (0.00s)
+=== RUN   TestSnapshotRestoreKeepsState
+--- PASS: TestSnapshotRestoreKeepsState (0.00s)
+PASS
+ok  	gsb/batch56-go-app-moderation-05/tests	0.004s
+
+$ go test -race ./... -count=1
+?   	gsb/batch56-go-app-moderation-05	[no test files]
+ok  	gsb/batch56-go-app-moderation-05/tests	1.013s
+
+$ go vet ./...
+(no output)
