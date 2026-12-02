@@ -51,4 +51,4 @@ go test ./...
 - `go build ./...` 构建全部包
 - `go vet ./...` 静态检查
 - `gofmt -l .` 应无输出
-- `go test ./... -count=1` 运行 `tests/` 下的 15 条用例
+- `go test ./... -count=1` 运行 `tests/` 下的 19 条用例
