@@ -1,0 +1,34 @@
+?   	gsb/batch56-go-app-audit-02	[no test files]
+?   	gsb/batch56-go-app-audit-02/repro	[no test files]
+=== RUN   TestNewReconcilerStartsEmpty
+--- PASS: TestNewReconcilerStartsEmpty (0.00s)
+=== RUN   TestRegisterVersionRejectsInvalidInput
+--- PASS: TestRegisterVersionRejectsInvalidInput (0.00s)
+=== RUN   TestRegisterVersionAdvancesSnapshotAndRejectsDuplicate
+--- PASS: TestRegisterVersionAdvancesSnapshotAndRejectsDuplicate (0.00s)
+=== RUN   TestAnchorEntryRejectsInvalidEntry
+--- PASS: TestAnchorEntryRejectsInvalidEntry (0.00s)
+=== RUN   TestReconcileReportsMissingAndDangling
+--- PASS: TestReconcileReportsMissingAndDangling (0.00s)
+=== RUN   TestReconcileRejectsMovedSnapshot
+--- PASS: TestReconcileRejectsMovedSnapshot (0.00s)
+=== RUN   TestReconcileListsMatchReport
+--- PASS: TestReconcileListsMatchReport (0.00s)
+=== RUN   TestListByObjectOrdersEntries
+--- PASS: TestListByObjectOrdersEntries (0.00s)
+=== RUN   TestBackfillNoteClearsMissing
+--- PASS: TestBackfillNoteClearsMissing (0.00s)
+=== RUN   TestBackfillKeepsOriginalVersionTime
+--- PASS: TestBackfillKeepsOriginalVersionTime (0.00s)
+=== RUN   TestBackfillRejectsSealedInterval
+--- PASS: TestBackfillRejectsSealedInterval (0.00s)
+=== RUN   TestSealPeriodValidatesRange
+--- PASS: TestSealPeriodValidatesRange (0.00s)
+=== RUN   TestGetCoverageRejectsUnknownObject
+--- PASS: TestGetCoverageRejectsUnknownObject (0.00s)
+=== RUN   TestReconcileCountsStayConsistent
+--- PASS: TestReconcileCountsStayConsistent (0.00s)
+=== RUN   TestConcurrentAnchorKeepsCountsConsistent
+--- PASS: TestConcurrentAnchorKeepsCountsConsistent (0.00s)
+PASS
+ok  	gsb/batch56-go-app-audit-02/tests	0.003s

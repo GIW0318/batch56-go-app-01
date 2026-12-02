@@ -1,0 +1,76 @@
+== 场景一：旧快照序号核对被作废，清单不更新 ==
+  [PASS] 首次核对成功
+  [PASS] 报告序号等于当前序号
+  [PASS] 首次报告 Matched=1 Missing=[A:2]，实际 [{ObjectID:A Version:2}]
+  [PASS] ListMissing 与报告逐条一致
+  [PASS] 新增版本推进快照 3 -> 4
+  [PASS] 旧序号 Reconcile 返回 ErrSnapshotMoved
+  [PASS] 作废核对返回零值报告，不留半份结论
+  [PASS] 作废后 ListMissing 仍为上次成功清单 [A:2]，实际 [{ObjectID:A Version:2}]
+  [PASS] 作废后 ListDangling 不被污染
+  [PASS] 按最新序号核对成功
+  [PASS] 最新报告缺痕按对象/版本升序为 [A:2 A:3]，实际 [{ObjectID:A Version:2} {ObjectID:A Version:3}]
+  [PASS] 成功核对后 ListMissing 与新报告一致
+  记录：staleSeq=3 作废；当前 seq=4；作废前清单=[{ObjectID:A Version:2}]；作废后清单=[{ObjectID:A Version:2} {ObjectID:A Version:3}]
+== 场景二：封存是补记的硬边界，先后顺序可复现 ==
+  [PASS] 封存 A [1000,2000] 成功
+  [PASS] 封存推进快照序号
+  [PASS] 补录时刻 1500 落在封存区间内 -> ErrSealed
+  [PASS] 被拒补记返回零值记录
+  [PASS] ErrSealed 的补记不登记，BackfillCount=0
+  [PASS] 被拒补记不推进快照序号
+  [PASS] 即使版本不存在，时刻落在区间内仍先判 ErrSealed（硬边界）
+  [PASS] 区间外但版本不存在 -> ErrInvalidBackfill
+  [PASS] 未登记对象 -> ErrUnknownObject
+  [PASS] 区间外首次补记 Applied=true：{EntryID:backfill-1 ObjectID:A Version:2 RecordedAt:2500 Applied:true} err=<nil>
+  [PASS] 补记后原版本发生时间仍是 300，实际 [{ObjectID:A Version:1 OccurredAt:100} {ObjectID:A Version:2 OccurredAt:300}]
+  [PASS] 同版本第二次补记仍登记但 Applied=false
+  [PASS] 两条补记都计数，BackfillCount(A)=2
+  [PASS] 补录时刻等于左端点 1000 也算落在区间内 -> ErrSealed
+  [PASS] 补录时刻等于右端点 2000 也算落在区间内 -> ErrSealed
+  [PASS] 端点拒绝同样不登记
+  [PASS] 核对成功
+  [PASS] 只有首次有效补记计入 Backfilled=1，实际 1
+  记录：封存区间=[1000,2000]；补记清单计数=2；首次 Applied=true；重复 Applied=false
+== 场景三：悬空条目随版本登记自动转正，条目本身不重写 ==
+  [PASS] 条目允许先于版本写入，返回值即原始留痕
+  [PASS] 核对成功
+  [PASS] v9 不存在时 e-dangle 悬空：[{EntryID:e-dangle ObjectID:B Version:9}]
+  [PASS] 补登记后重新核对成功
+  [PASS] 版本补登记后悬空清零：[]
+  [PASS] B/v9 由 e-dangle 锚定，Matched 至少包含它
+  [PASS] 原条目未被重写：&{EntryID:e-dangle ObjectID:B Version:9 EntryAt:500}
+== 场景四：封存冻结覆盖口径，后续新版本不扩张区间 ==
+  [PASS] 封存 C
+  [PASS] 封存时点 Coverage 可取
+  [PASS] 封存时点口径 {ObjectID:C From:100 To:100 Anchored:1 Missing:0 Sealed:true}
+  [PASS] 封存后 Coverage 可取
+  [PASS] 封存后新增版本，Coverage 保持封存口径 {ObjectID:C From:100 To:100 Anchored:1 Missing:0 Sealed:true}（封存时 {ObjectID:C From:100 To:100 Anchored:1 Missing:0 Sealed:true}）
+  [PASS] 当前快照核对仍实时计算
+  [PASS] 实时差集仍看到两个已锚定版本：{SnapshotSeq:5 Missing:[] Dangling:[] Matched:2 Backfilled:0}
+  记录：封存口径 From=100 To=100 Anchored=1；实时核对 Matched=2（两者口径不同但各自自洽）
+== 场景五：Snapshot/Restore 完整往返 ==
+  [PASS] 往返前核对成功
+  [PASS] Snapshot 产出 1299 字节
+  [PASS] 两次 Snapshot 输出字节一致（序列化确定）
+  [PASS] Restore 成功
+  [PASS] 恢复后快照序号一致
+  [PASS] 恢复后版本总数一致
+  [PASS] 恢复后条目总数一致
+  [PASS] 恢复后补记条数一致
+  [PASS] 恢复后版本列表一致（含原发生时间）
+  [PASS] 恢复后按对象条目一致
+  [PASS] 恢复后最近核对清单一致
+  [PASS] 恢复后封存状态与冻结口径一致：{ObjectID:B From:0 To:0 Anchored:0 Missing:1 Sealed:true} vs {ObjectID:B From:0 To:0 Anchored:0 Missing:1 Sealed:true}
+  [PASS] 损坏快照 Restore 返回错误
+  [PASS] 恢复后补记序列继续可用且首次有效判定正确
+  记录：快照 1299 字节；恢复后 seq=9 versions=3 entries=2 backfills(A)=3
+== 场景六：并发写入/核对下计数不变量（建议 -race 运行）==
+  [PASS] 版本数=20
+  [PASS] 条目数=20
+  [PASS] 并发结束后核对成功
+  [PASS] 20 个版本各被一条条目锚定：Matched=20 Missing=0 Dangling=0
+  [PASS] Matched+Missing=VersionCount
+  [PASS] Matched+Dangling=EntryCount
+
+REPRO RESULT: ALL SCENARIOS PASS

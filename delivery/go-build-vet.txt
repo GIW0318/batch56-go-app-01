@@ -1,0 +1,17 @@
+# 交付环境
+go version go1.23.4 linux/amd64
+
+# go build ./...
+RESULT: build OK (exit 0)
+
+# go vet ./...
+RESULT: vet OK (exit 0)
+
+# gofmt -l .  (无输出 = 全部格式正确)
+RESULT: gofmt clean
+
+# go test ./... -count=1 (非 verbose 汇总)
+?   	gsb/batch56-go-app-audit-02	[no test files]
+?   	gsb/batch56-go-app-audit-02/repro	[no test files]
+ok  	gsb/batch56-go-app-audit-02/tests	0.003s
+RESULT: go test exit=0
