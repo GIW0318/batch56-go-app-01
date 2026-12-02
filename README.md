@@ -44,3 +44,27 @@ go test ./...
 ```
 
 也可在包目录执行 `go build ./...`、`go vet ./...`、`gofmt -l .` 做静态核对。
+
+## 修复落地与联调材料
+
+`calendar_mirror_partition.go` 为完整实现：`sync.RWMutex` 保护分区表；镜像事件以
+`(ExternalID, Revision)` 做修订规则（同修订幂等、大修订白名单覆盖、小修订丢弃），
+`mirrorByID` 只索引活跃镜像；转换为仅本地或手建带外部标识的事件会脱离镜像索引并
+阻断后续外部写入/删除；`RebuildMirror` 先整体校验快照，再在私有 map 中组装新分区后
+单次切换，仅本地事件原样保留。
+
+事故重放与四列台账由 `walkthrough/main.go` 生成（仅标准库 + 本模块）：
+
+```bash
+go run ./walkthrough            # 输出四列台账、失败重建对照、并发校验
+go test ./...                   # tests/ 15 个可见用例 + 根包 9 个补充用例
+go test -race ./...             # 并发重建/增量路径竞态检测
+```
+
+随材料交付的输出位于 `artifacts/`：
+
+- `artifacts/incident_material.md`：联调事件四列台账（三条本地手建评审单独标出）、
+  失败重建前后指纹对照、清空日历重演与并发串行化校验。
+- `artifacts/go_test_output.txt`：`go test ./...` 原始输出。
+- `artifacts/go_test_verbose.txt` / `artifacts/go_test_race.txt`：全量用例明细与竞态结果。
+- `artifacts/static_check.txt`：`gofmt -l .` 与 `go vet ./...` 结果。
