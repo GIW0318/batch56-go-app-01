@@ -1,0 +1,33 @@
+?   	gsb/batch56-go-app-moderation-10	[no test files]
+=== RUN   TestSetRosterValidates
+--- PASS: TestSetRosterValidates (0.00s)
+=== RUN   TestRegisterCaseValidates
+--- PASS: TestRegisterCaseValidates (0.00s)
+=== RUN   TestTickBelowThresholdProducesNothing
+--- PASS: TestTickBelowThresholdProducesNothing (0.00s)
+=== RUN   TestTickGeneratesSingleReminder
+--- PASS: TestTickGeneratesSingleReminder (0.00s)
+=== RUN   TestRepeatedTickDoesNotDuplicate
+--- PASS: TestRepeatedTickDoesNotDuplicate (0.00s)
+=== RUN   TestCoalesceAcrossThresholds
+--- PASS: TestCoalesceAcrossThresholds (0.00s)
+=== RUN   TestReminderDoesNotChangeCaseState
+--- PASS: TestReminderDoesNotChangeCaseState (0.00s)
+=== RUN   TestWithdrawBeforeDispatch
+--- PASS: TestWithdrawBeforeDispatch (0.00s)
+=== RUN   TestHandleCaseWithdrawsPendingReminder
+--- PASS: TestHandleCaseWithdrawsPendingReminder (0.00s)
+=== RUN   TestDispatchUsesGenerationRoster
+--- PASS: TestDispatchUsesGenerationRoster (0.00s)
+=== RUN   TestDispatchTwiceRejected
+--- PASS: TestDispatchTwiceRejected (0.00s)
+=== RUN   TestSnapshotRestoreKeepsReminders
+--- PASS: TestSnapshotRestoreKeepsReminders (0.00s)
+=== RUN   TestConcurrentTickSingleReminder
+--- PASS: TestConcurrentTickSingleReminder (0.00s)
+=== RUN   TestDispatchWithoutReminderFails
+--- PASS: TestDispatchWithoutReminderFails (0.00s)
+=== RUN   TestUnknownCaseErrors
+--- PASS: TestUnknownCaseErrors (0.00s)
+PASS
+ok  	gsb/batch56-go-app-moderation-10/tests	0.003s

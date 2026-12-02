@@ -1,0 +1,5 @@
+gofmt -l . output (empty = clean):
+--- go version ---
+go version go1.23.4 linux/amd64
+--- date ---
+2026-12-03T04:14:41+08:00

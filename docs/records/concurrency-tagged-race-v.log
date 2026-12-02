@@ -1,0 +1,38 @@
+=== RUN   TestConcurrencyVerifySingleCaseBarrier
+    concurrency_verify_tagged_test.go:112: single-case barrier OK: 25 rounds x 32 workers + concurrent readers
+--- PASS: TestConcurrencyVerifySingleCaseBarrier (0.05s)
+=== RUN   TestConcurrencyVerifyMixedStress
+    concurrency_verify_tagged_test.go:259: mixed stress OK: 12 cases x 12 workers x 1500 ops + roster switches + snapshots
+--- PASS: TestConcurrencyVerifyMixedStress (0.11s)
+=== RUN   TestSetRosterValidates
+--- PASS: TestSetRosterValidates (0.00s)
+=== RUN   TestRegisterCaseValidates
+--- PASS: TestRegisterCaseValidates (0.00s)
+=== RUN   TestTickBelowThresholdProducesNothing
+--- PASS: TestTickBelowThresholdProducesNothing (0.00s)
+=== RUN   TestTickGeneratesSingleReminder
+--- PASS: TestTickGeneratesSingleReminder (0.00s)
+=== RUN   TestRepeatedTickDoesNotDuplicate
+--- PASS: TestRepeatedTickDoesNotDuplicate (0.00s)
+=== RUN   TestCoalesceAcrossThresholds
+--- PASS: TestCoalesceAcrossThresholds (0.00s)
+=== RUN   TestReminderDoesNotChangeCaseState
+--- PASS: TestReminderDoesNotChangeCaseState (0.00s)
+=== RUN   TestWithdrawBeforeDispatch
+--- PASS: TestWithdrawBeforeDispatch (0.00s)
+=== RUN   TestHandleCaseWithdrawsPendingReminder
+--- PASS: TestHandleCaseWithdrawsPendingReminder (0.00s)
+=== RUN   TestDispatchUsesGenerationRoster
+--- PASS: TestDispatchUsesGenerationRoster (0.00s)
+=== RUN   TestDispatchTwiceRejected
+--- PASS: TestDispatchTwiceRejected (0.00s)
+=== RUN   TestSnapshotRestoreKeepsReminders
+--- PASS: TestSnapshotRestoreKeepsReminders (0.00s)
+=== RUN   TestConcurrentTickSingleReminder
+--- PASS: TestConcurrentTickSingleReminder (0.00s)
+=== RUN   TestDispatchWithoutReminderFails
+--- PASS: TestDispatchWithoutReminderFails (0.00s)
+=== RUN   TestUnknownCaseErrors
+--- PASS: TestUnknownCaseErrors (0.00s)
+PASS
+ok  	gsb/batch56-go-app-moderation-10/tests	1.195s

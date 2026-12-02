@@ -1,0 +1,202 @@
+=== RUN   TestSpecBehaviors
+    check_test.go:295: sample snapshot:
+        {
+          "version": 1,
+          "has_roster": true,
+          "roster": {
+            "id": "r-snap",
+            "members": [
+              "sue",
+              "tom"
+            ]
+          },
+          "cases": [
+            {
+              "case_id": "case-I",
+              "thresholds": [
+                30
+              ],
+              "handled": true,
+              "handled_at": 6100,
+              "reminder": {
+                "case_id": "case-I",
+                "thresholds": [
+                  30
+                ],
+                "roster_id": "r-snap",
+                "roster_members": [
+                  "sue",
+                  "tom"
+                ],
+                "state": "withdrawn",
+                "reason": "case-handled",
+                "generated_at": 6000,
+                "dispatched_at": 0
+              }
+            },
+            {
+              "case_id": "case-A",
+              "thresholds": [
+                30,
+                60,
+                90
+              ],
+              "handled": true,
+              "handled_at": 500,
+              "reminder": {
+                "case_id": "case-A",
+                "thresholds": [
+                  30,
+                  60,
+                  90
+                ],
+                "roster_id": "r1",
+                "roster_members": [
+                  "alice"
+                ],
+                "state": "dispatched",
+                "reason": "",
+                "generated_at": 100,
+                "dispatched_at": 400
+              }
+            },
+            {
+              "case_id": "case-B",
+              "thresholds": [
+                30,
+                60
+              ],
+              "handled": true,
+              "handled_at": 1100,
+              "reminder": {
+                "case_id": "case-B",
+                "thresholds": [
+                  30
+                ],
+                "roster_id": "r-night",
+                "roster_members": [
+                  "carol",
+                  "dave"
+                ],
+                "state": "withdrawn",
+                "reason": "case-handled",
+                "generated_at": 1000,
+                "dispatched_at": 0
+              }
+            },
+            {
+              "case_id": "case-C",
+              "thresholds": [
+                30
+              ],
+              "handled": false,
+              "handled_at": 0,
+              "reminder": {
+                "case_id": "case-C",
+                "thresholds": [
+                  30
+                ],
+                "roster_id": "r-night",
+                "roster_members": [
+                  "carol",
+                  "dave"
+                ],
+                "state": "withdrawn",
+                "reason": "false-positive",
+                "generated_at": 2000,
+                "dispatched_at": 0
+              }
+            },
+            {
+              "case_id": "case-D",
+              "thresholds": [
+                15
+              ],
+              "handled": false,
+              "handled_at": 0
+            },
+            {
+              "case_id": "case-F",
+              "thresholds": [
+                20,
+                40
+              ],
+              "handled": false,
+              "handled_at": 0,
+              "reminder": {
+                "case_id": "case-F",
+                "thresholds": [
+                  10,
+                  20,
+                  30,
+                  40
+                ],
+                "roster_id": "r1",
+                "roster_members": [
+                  "alice"
+                ],
+                "state": "pending",
+                "reason": "",
+                "generated_at": 3000,
+                "dispatched_at": 0
+              }
+            },
+            {
+              "case_id": "case-G",
+              "thresholds": [
+                30,
+                60
+              ],
+              "handled": false,
+              "handled_at": 0,
+              "reminder": {
+                "case_id": "case-G",
+                "thresholds": [
+                  30,
+                  60
+                ],
+                "roster_id": "r1",
+                "roster_members": [
+                  "alice"
+                ],
+                "state": "pending",
+                "reason": "",
+                "generated_at": 4000,
+                "dispatched_at": 0
+              }
+            },
+            {
+              "case_id": "case-H",
+              "thresholds": [
+                30
+              ],
+              "handled": false,
+              "handled_at": 0,
+              "reminder": {
+                "case_id": "case-H",
+                "thresholds": [
+                  30
+                ],
+                "roster_id": "r-snap",
+                "roster_members": [
+                  "sue",
+                  "tom"
+                ],
+                "state": "dispatched",
+                "reason": "",
+                "generated_at": 5000,
+                "dispatched_at": 5100
+              }
+            }
+          ]
+        }
+    check_test.go:332: ALL SPEC BEHAVIOR CHECKS PASSED
+--- PASS: TestSpecBehaviors (0.00s)
+=== RUN   TestConcurrentSingleCaseUniqueness
+    check_test.go:408: CONCURRENT SINGLE-CASE UNIQUENESS PASSED (25 rounds x 32 workers)
+--- PASS: TestConcurrentSingleCaseUniqueness (0.04s)
+=== RUN   TestConcurrentMixedStress
+    check_test.go:549: CONCURRENT MIXED STRESS PASSED: 12 cases x 12 workers x 1500 ops + roster switches + snapshots
+--- PASS: TestConcurrentMixedStress (0.09s)
+PASS
+ok  	remindercheck	1.141s
