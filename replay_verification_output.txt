@@ -1,0 +1,75 @@
+== survey_anonymity_salt 审计回放：audit-v1 受理流水 ↔ 匿名导出 ==
+  ASSERT OK: publish audit-v1 -> generation=1 rotations=0 state=active
+
+-- 阶段 A：轮换前受理 3 条（受访者引用仅在调用栈内用于派生分桶） --
+  ASSERT OK: respondent#1 accepted with seq=1
+  ASSERT OK: respondent#2 accepted with seq=2
+  ASSERT OK: respondent#3 accepted with seq=3
+  ASSERT OK: same reference re-submit -> ErrDuplicateBucket + original record ID
+  ASSERT OK: failed duplicate does not overwrite answers or increment seq
+  artifact written: /home/cat/feedback/uid65584/artifacts/replay-audit-export-before.json (537 bytes)
+  ASSERT OK: export/ledger JSON never contains respondent reference #1
+  ASSERT OK: export/ledger JSON never contains respondent reference #2
+  ASSERT OK: export/ledger JSON never contains respondent reference #3
+
+-- 阶段 B：身份缓冲就地清零（PurgeIdentity） --
+  ASSERT OK: caller identity buffer zeroed in place
+  ASSERT OK: PurgeIdentity(nil) -> ErrEmptyIdentityBuffer
+  ASSERT OK: PurgeIdentity(empty slice) -> ErrEmptyIdentityBuffer
+
+-- 阶段 C：逐行对齐 受理流水 vs 导出表（每行仅 Seq/Version/Bucket/Answers） --
+  Seq  RecordID                   Version      Bucket                     Answers
+  1    audit-v1/sub-000001        audit-v1     audit-v1/6a14beee9537      map[channel:web q1:yes q2:score-1]
+  ASSERT OK: row seq=1 aligns with ledger record audit-v1/sub-000001
+  ASSERT OK: export row 1 has exactly the four anonymized fields
+  2    audit-v1/sub-000002        audit-v1     audit-v1/b56a270eaa0e      map[channel:phone q1:no q2:score-2]
+  ASSERT OK: row seq=2 aligns with ledger record audit-v1/sub-000002
+  ASSERT OK: export row 2 has exactly the four anonymized fields
+  3    audit-v1/sub-000003        audit-v1     audit-v1/0cd7dde501df      map[channel:store q1:yes q2:score-3]
+  ASSERT OK: row seq=3 aligns with ledger record audit-v1/sub-000003
+  ASSERT OK: export row 3 has exactly the four anonymized fields
+  ASSERT OK: SubmissionCount == export row count (before rotation)
+
+-- 阶段 D：盐代际轮换（原子切换，旧记录不动） --
+  ASSERT OK: RotateSalt -> Generation=2 Rotations=1 State=active
+  artifact written: /home/cat/feedback/uid65584/artifacts/replay-audit-export-after.json (537 bytes)
+  ASSERT OK: export after rotation DeepEqual before (buckets/rows immutable)
+  ASSERT OK: post-rotation derivation uses generation 2 and a new bucket
+  ASSERT OK: stored row 1 still carries the generation-1 bucket
+
+-- 阶段 E：轮换后新受理走新代盐；旧三行保持不变 --
+  ASSERT OK: post-rotation new respondent accepted as seq=4 with gen-2 bucket
+  ASSERT OK: export now has 4 rows and first 3 are byte-for-byte the pre-rotation rows
+  ASSERT OK: count == export rows after post-rotation submit
+
+-- 阶段 F：碰撞登记（只记版本/分桶/说明，不补录引用） --
+  ASSERT OK: collision record fields populated without respondent data
+  ASSERT OK: Collisions lists exactly the registered record
+  ASSERT OK: empty collision note rejected with ErrInvalidCollision
+  ASSERT OK: Collisions unknown version -> ErrUnknownVersion
+
+-- 阶段 G：跨版本不可比较、不串判重 --
+  ASSERT OK: same reference yields different buckets across versions
+  ASSERT OK: audit-v1 submissions are never counted as duplicates in audit-v2
+  ASSERT OK: current-generation duplicate check in audit-v1 reflects the gen-2 derivation state
+
+-- 阶段 H：导出副本隔离 --
+  ASSERT OK: caller mutating exported answers does not touch stored records
+
+-- 阶段 I：并发同一引用只能成功一条（16 goroutines） --
+  ASSERT OK: exactly one concurrent submission accepted
+  ASSERT OK: all other concurrent submissions rejected as duplicates
+  ASSERT OK: acceptance count equals export row count after concurrency
+
+artifact paths:
+  before=/home/cat/feedback/uid65584/artifacts/replay-audit-export-before.json
+  after=/home/cat/feedback/uid65584/artifacts/replay-audit-export-after.json
+
+==== HARNESS RESULT: PASS (failures=0) ====
+
+########## 独立回放 -race 运行（REPLAY_WRITE_ARTIFACTS 未设置，不重写 artifacts） ##########
+时间: 2026-12-03 03:09:32 CST
+  artifact write skipped (REPLAY_WRITE_ARTIFACTS unset): /home/cat/feedback/uid65584/artifacts/replay-audit-export-before.json
+  artifact write skipped (REPLAY_WRITE_ARTIFACTS unset): /home/cat/feedback/uid65584/artifacts/replay-audit-export-after.json
+==== HARNESS RESULT: PASS (failures=0) ====
+RACE_REPLAY_EXIT=0

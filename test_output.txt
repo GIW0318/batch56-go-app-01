@@ -1,0 +1,72 @@
+===== survey_anonymity_salt 本机验证输出（本次交付实跑留痕） =====
+模块: gsb/batch56-go-app-survey-06  包: task
+时间: 2026-12-03 03:09:41 CST
+说明: tests/test_survey_anonymity_salt_test.go 为给定 15 条用例，未改动；根目录新增 survey_anonymity_salt_selfcheck_test.go 为 6 条补充自查；仅依赖标准库。
+
+----- go version -----
+go version go1.23.4 linux/amd64
+
+----- gofmt -l . （无输出即格式合规） -----
+[gofmt -l .] 无文件列出，格式合规
+
+----- go vet ./... -----
+[go vet ./...] => OK
+
+----- go build ./... -----
+[go build ./...] => OK
+
+----- go test ./... -count=1 -v -----
+=== RUN   TestSelfCheckBucketLengthBoundaries
+--- PASS: TestSelfCheckBucketLengthBoundaries (0.00s)
+=== RUN   TestSelfCheckCollisionRegistry
+--- PASS: TestSelfCheckCollisionRegistry (0.00s)
+=== RUN   TestSelfCheckExplainAndRotationPolicy
+--- PASS: TestSelfCheckExplainAndRotationPolicy (0.00s)
+=== RUN   TestSelfCheckDuplicateKeepsOriginalRecord
+--- PASS: TestSelfCheckDuplicateKeepsOriginalRecord (0.00s)
+=== RUN   TestSelfCheckExportContainsNoIdentityAndOnlyFourFields
+--- PASS: TestSelfCheckExportContainsNoIdentityAndOnlyFourFields (0.00s)
+=== RUN   TestSelfCheckMixedConcurrentSubmitAndCollisionSerial
+--- PASS: TestSelfCheckMixedConcurrentSubmitAndCollisionSerial (0.00s)
+PASS
+ok  	gsb/batch56-go-app-survey-06	0.003s
+=== RUN   TestNewSaltRingRejectsInvalidOptions
+--- PASS: TestNewSaltRingRejectsInvalidOptions (0.00s)
+=== RUN   TestPublishVersionRejectsEmptyAndDuplicate
+--- PASS: TestPublishVersionRejectsEmptyAndDuplicate (0.00s)
+=== RUN   TestDeriveBucketStableWithinVersion
+--- PASS: TestDeriveBucketStableWithinVersion (0.00s)
+=== RUN   TestDeriveBucketRejectsUnknownVersion
+--- PASS: TestDeriveBucketRejectsUnknownVersion (0.00s)
+=== RUN   TestSubmitAnonymousStoresOnlyBucket
+--- PASS: TestSubmitAnonymousStoresOnlyBucket (0.00s)
+=== RUN   TestSubmitAnonymousRejectsEmptyInputAndPurgesBuffer
+--- PASS: TestSubmitAnonymousRejectsEmptyInputAndPurgesBuffer (0.00s)
+=== RUN   TestDuplicateSubmissionRejected
+--- PASS: TestDuplicateSubmissionRejected (0.00s)
+=== RUN   TestDistinctRespondentsGetDistinctBuckets
+--- PASS: TestDistinctRespondentsGetDistinctBuckets (0.00s)
+=== RUN   TestCrossVersionBucketsNotComparable
+--- PASS: TestCrossVersionBucketsNotComparable (0.00s)
+=== RUN   TestCheckDuplicateRejectsInvalidInput
+--- PASS: TestCheckDuplicateRejectsInvalidInput (0.00s)
+=== RUN   TestExportAnonymizedOrdersRows
+--- PASS: TestExportAnonymizedOrdersRows (0.00s)
+=== RUN   TestExportReturnsIndependentCopy
+--- PASS: TestExportReturnsIndependentCopy (0.00s)
+=== RUN   TestRotateSaltKeepsStoredRows
+--- PASS: TestRotateSaltKeepsStoredRows (0.00s)
+=== RUN   TestListSaltVersionsTracksStates
+--- PASS: TestListSaltVersionsTracksStates (0.00s)
+=== RUN   TestConcurrentDuplicateSubmitStoresOnce
+--- PASS: TestConcurrentDuplicateSubmitStoresOnce (0.00s)
+PASS
+ok  	gsb/batch56-go-app-survey-06/tests	0.003s
+
+----- go test -race ./... -count=1 -----
+ok  	gsb/batch56-go-app-survey-06	1.014s
+ok  	gsb/batch56-go-app-survey-06/tests	1.013s
+
+----- go test ./... -count=5 -----
+ok  	gsb/batch56-go-app-survey-06	0.007s
+ok  	gsb/batch56-go-app-survey-06/tests	0.004s
