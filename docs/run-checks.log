@@ -1,0 +1,70 @@
+########## go build ./... ##########
+########## go vet ./... ##########
+########## gofmt -l . ##########
+gofmt clean
+########## go test ./... -count=1 ##########
+?   	gsb/batch56-go-app-geo-10	[no test files]
+?   	gsb/batch56-go-app-geo-10/cmd/verify-scenario	[no test files]
+ok  	gsb/batch56-go-app-geo-10/tests	0.003s
+########## go test ./... -count=1 -v ##########
+?   	gsb/batch56-go-app-geo-10	[no test files]
+?   	gsb/batch56-go-app-geo-10/cmd/verify-scenario	[no test files]
+=== RUN   TestCreateVersionStartsDraftAndRejectsDuplicate
+--- PASS: TestCreateVersionStartsDraftAndRejectsDuplicate (0.00s)
+=== RUN   TestActivateVersionRetiresPreviousActive
+--- PASS: TestActivateVersionRetiresPreviousActive (0.00s)
+=== RUN   TestRetireVersionOnlyFromActive
+--- PASS: TestRetireVersionOnlyFromActive (0.00s)
+=== RUN   TestIngestPointSelectsVersionByDeviceTime
+--- PASS: TestIngestPointSelectsVersionByDeviceTime (0.00s)
+=== RUN   TestExplainAttributionReportsVersionForDeviceTime
+--- PASS: TestExplainAttributionReportsVersionForDeviceTime (0.00s)
+=== RUN   TestIngestPointRejectsInvalidPoint
+--- PASS: TestIngestPointRejectsInvalidPoint (0.00s)
+=== RUN   TestIngestPointDuplicateTripleIsIdempotent
+--- PASS: TestIngestPointDuplicateTripleIsIdempotent (0.00s)
+=== RUN   TestConcurrentIngestSameTripleCreatesOneEvent
+--- PASS: TestConcurrentIngestSameTripleCreatesOneEvent (0.00s)
+=== RUN   TestCrossVersionPresenceSplitIntoSegments
+--- PASS: TestCrossVersionPresenceSplitIntoSegments (0.00s)
+=== RUN   TestBackfillPointsSortsByDeviceTime
+--- PASS: TestBackfillPointsSortsByDeviceTime (0.00s)
+=== RUN   TestBackfillDuplicatesDoNotDoubleCount
+--- PASS: TestBackfillDuplicatesDoNotDoubleCount (0.00s)
+=== RUN   TestBackfillOutOfWindowOnlyRecordsEvidence
+--- PASS: TestBackfillOutOfWindowOnlyRecordsEvidence (0.00s)
+=== RUN   TestOverlappingFencesProduceSinglePrimaryEvent
+--- PASS: TestOverlappingFencesProduceSinglePrimaryEvent (0.00s)
+=== RUN   TestSnapshotRestorePreservesRolloverState
+--- PASS: TestSnapshotRestorePreservesRolloverState (0.00s)
+=== RUN   TestEvaluateCrossingFiltersAndSortsEvents
+--- PASS: TestEvaluateCrossingFiltersAndSortsEvents (0.00s)
+PASS
+ok  	gsb/batch56-go-app-geo-10/tests	0.003s
+########## go test ./... -count=3 -race ##########
+?   	gsb/batch56-go-app-geo-10	[no test files]
+?   	gsb/batch56-go-app-geo-10/cmd/verify-scenario	[no test files]
+ok  	gsb/batch56-go-app-geo-10/tests	1.016s
+########## scenario verification (shuffled backfill x2 + 8-way concurrency) ##########
+== geo_fence_version_rollover 乱序补传 + 八路并发 一致性核验 ==
+round A: EventCount=5 backfillCreated=5 duplicates=3 outOfWindow=1 concurrentDuplicateReports=8
+round B: EventCount=5 backfillCreated=5 duplicates=3 outOfWindow=1 concurrentDuplicateReports=8
+
+-- 事件台账（round A，落账顺序）--
+  2000|fence-main|vm-old|enter|evt-0000000001|seg=1|kind=primary|state=confirmed|recv=2000|evidence=base-overlap-2000
+  2000|fence-ovl|vo-low|enter|evt-0000000002|seg=1|kind=bypass|state=bypassed|recv=2000|evidence=base-overlap-2000
+  6000|fence-main|vm-new|segment|evt-0000000003|seg=2|kind=primary|state=confirmed|recv=6000|evidence=cross-version-stay-6000
+  8000|fence-main|vm-new|exit|evt-0000000004|seg=2|kind=primary|state=confirmed|recv=8000|evidence=exit-all-8000
+  8000|fence-ovl|vo-low|exit|evt-0000000005|seg=1|kind=bypass|state=bypassed|recv=8000|evidence=exit-all-8000
+
+-- 主事件归属 --
+  PRIMARY t=2000 fence=fence-main version=vm-old dir=enter seg=1
+  PRIMARY t=6000 fence=fence-main version=vm-new dir=segment seg=2
+  PRIMARY t=8000 fence=fence-main version=vm-new dir=exit seg=2
+-- 旁路记录 --
+  BYPASS  t=2000 fence=fence-ovl version=vo-low dir=enter seg=1
+  BYPASS  t=8000 fence=fence-ovl version=vo-low dir=exit seg=1
+
+PASS: 两次乱序运行事件条数(5)与主事件归属完全一致；
+      同批二次补传零增长；八路并发全部幂等；快照恢复与逐字节一致性通过。
+ALL CHECKS PASSED
