@@ -1,0 +1,68 @@
+?   	gsb/batch56-go-app-dispatch-05	[no test files]
+?   	gsb/batch56-go-app-dispatch-05/cmd/reconcile_record	[no test files]
+=== RUN   TestSpecDeadlineBoundaryAndImmutable
+--- PASS: TestSpecDeadlineBoundaryAndImmutable (0.00s)
+=== RUN   TestSpecAddLineValidation
+--- PASS: TestSpecAddLineValidation (0.00s)
+=== RUN   TestSpecUnknownLines
+--- PASS: TestSpecUnknownLines (0.00s)
+=== RUN   TestSpecReserveCapacityRules
+--- PASS: TestSpecReserveCapacityRules (0.00s)
+=== RUN   TestSpecDuplicateReserveIdempotent
+--- PASS: TestSpecDuplicateReserveIdempotent (0.00s)
+=== RUN   TestSpecDispatchStateGuards
+--- PASS: TestSpecDispatchStateGuards (0.00s)
+=== RUN   TestSpecRollbackStateGuards
+--- PASS: TestSpecRollbackStateGuards (0.00s)
+=== RUN   TestSpecRetryCapacityAndOrder
+--- PASS: TestSpecRetryCapacityAndOrder (0.00s)
+=== RUN   TestSpecCloseListsOrderRepeatAndCopies
+--- PASS: TestSpecCloseListsOrderRepeatAndCopies (0.00s)
+=== RUN   TestSpecCloseAllSuccessClosed
+--- PASS: TestSpecCloseAllSuccessClosed (0.00s)
+=== RUN   TestSpecSweepReleasesAndIdempotent
+--- PASS: TestSpecSweepReleasesAndIdempotent (0.00s)
+=== RUN   TestSpecAssignManualRules
+--- PASS: TestSpecAssignManualRules (0.00s)
+=== RUN   TestSpecThirteenLineReconciliation
+--- PASS: TestSpecThirteenLineReconciliation (0.00s)
+=== RUN   TestSpecConcurrentReserveSameKey
+--- PASS: TestSpecConcurrentReserveSameKey (0.00s)
+=== RUN   TestSpecConcurrentReserveDistinctLines
+--- PASS: TestSpecConcurrentReserveDistinctLines (0.00s)
+=== RUN   TestSpecConcurrentReserveAndSweep
+--- PASS: TestSpecConcurrentReserveAndSweep (0.00s)
+PASS
+ok  	gsb/batch56-go-app-dispatch-05/extracheck	1.017s
+=== RUN   TestNewBatchStartsRunning
+--- PASS: TestNewBatchStartsRunning (0.00s)
+=== RUN   TestAddLineRejectsDuplicateKey
+--- PASS: TestAddLineRejectsDuplicateKey (0.00s)
+=== RUN   TestReserveThenDispatch
+--- PASS: TestReserveThenDispatch (0.00s)
+=== RUN   TestReserveWithoutCapacityFailsLine
+--- PASS: TestReserveWithoutCapacityFailsLine (0.00s)
+=== RUN   TestSingleLineFailureKeepsOthers
+--- PASS: TestSingleLineFailureKeepsOthers (0.00s)
+=== RUN   TestDispatchRequiresReservation
+--- PASS: TestDispatchRequiresReservation (0.00s)
+=== RUN   TestRollbackReleasesReservation
+--- PASS: TestRollbackReleasesReservation (0.00s)
+=== RUN   TestRollbackDispatchedLineRejected
+--- PASS: TestRollbackDispatchedLineRejected (0.00s)
+=== RUN   TestRetryOnlyFailedLines
+--- PASS: TestRetryOnlyFailedLines (0.00s)
+=== RUN   TestRetryWithNoFailedLinesReturnsEmpty
+--- PASS: TestRetryWithNoFailedLinesReturnsEmpty (0.00s)
+=== RUN   TestCloseBatchReturnsLists
+--- PASS: TestCloseBatchReturnsLists (0.00s)
+=== RUN   TestCloseBatchAllSuccessIsClosed
+--- PASS: TestCloseBatchAllSuccessIsClosed (0.00s)
+=== RUN   TestDeadlineSweepReleasesAndEscalates
+--- PASS: TestDeadlineSweepReleasesAndEscalates (0.00s)
+=== RUN   TestDeadlineSweepBeforeDeadlineNoop
+--- PASS: TestDeadlineSweepBeforeDeadlineNoop (0.00s)
+=== RUN   TestReservedCountPerDriver
+--- PASS: TestReservedCountPerDriver (0.00s)
+PASS
+ok  	gsb/batch56-go-app-dispatch-05/tests	1.012s

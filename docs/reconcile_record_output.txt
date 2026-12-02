@@ -1,0 +1,68 @@
+# 批量派单逐行对账操作记录（go run ./cmd/reconcile_record 本机实跑）
+# batchID=B05-13 createdAt=0 deadlineSeconds=3600 唯一截止时刻=3600
+
+## 步骤 1 加行：K01..K13 -> D01..D13，全部初始 pending，批次 running
+## 步骤 2 逐行预占前后占用数与状态变化（占用数读数 = ReservedCount(该行司机)）
+
+| 行键 | 司机 | 动作 | 容量入参 | 预占/动作前占用 | 动作后占用 | 行状态 | 批次状态 | 错误 |
+| --- | --- | --- | --- | ---: | ---: | --- | --- | --- |
+| K01 | D01 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K01 | D01 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K02 | D02 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K02 | D02 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K03 | D03 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K03 | D03 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K04 | D04 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K04 | D04 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K05 | D05 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K05 | D05 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K06 | D06 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K06 | D06 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K07 | D07 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K07 | D07 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K08 | D08 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K08 | D08 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K09 | D09 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K09 | D09 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K10 | D10 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K10 | D10 | DispatchLine 派单 | - | 1 | 1 | dispatched | running | - |
+| K11 | D11 | ReservePerLine 预占 | freeCapacity=0 | 0 | 0 | failed | running | no driver capacity |
+| K12 | D12 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K12 | D12 | RollbackLine 单点回滚 | - | 1 | 0 | failed | running | - |
+| K13 | D13 | ReservePerLine 预占 | freeCapacity=1 | 0 | 1 | reserved | running | - |
+| K11 | D11 | RetryFailed 真正重派 | cap[D11]=1 | 0 | 1 | dispatched | retrying | - |
+| K12 | D12 | RetryFailed 容量不足跳过（保持 failed） | cap[D12]=0 | 0 | 0 | failed | retrying | - |
+| K12 | D12 | DeadlineSweep 转人工 | now=3600=deadline | 0 | 0 | manual | manual | - |
+| K13 | D13 | DeadlineSweep 释放预占并转人工 | now=3600=deadline | 1 | 0 | manual | manual | - |
+
+## 步骤 3 失败清单 / 转人工清单逐行核对
+
+- CloseBatch 成功清单 SuccessList = [K01 K02 K03 K04 K05 K06 K07 K08 K09 K10 K11]（首次收口后批次状态 partial）
+- CloseBatch 失败清单 FailedList  = [K12]（首次收口后批次状态 partial；重复收口固化同一份）
+- DeadlineSweep 转人工 ManualList= [K12 K13]（累计、按加入顺序）
+
+| 行键 | 加行司机 | 收口清单归属 | 截止转人工 | 人工指派司机 | 最终行状态 | 原司机最终占用 | 核对结论 |
+| --- | --- | --- | --- | --- | --- | ---: | --- |
+| K01 | D01 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K02 | D02 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K03 | D03 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K04 | D04 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K05 | D05 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K06 | D06 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K07 | D07 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K08 | D08 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K09 | D09 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K10 | D10 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K11 | D11 | success | 否 | （未指派） | dispatched | 1 | 司机端任务与台账一致 |
+| K12 | D12 | failed | 是 | D12 | manual | 0 | 转入人工渠道，指派记录见上 |
+| K13 | D13 | —（收口时仍 reserved，未进两份清单） | 是 | D19 | manual | 0 | 转入人工渠道，指派记录见上 |
+
+CHECK OK   截止时刻之前扫描无变更：deadline=3600，3599 之前扫描返回空且状态不变
+CHECK OK   重试幂等：成功行不二次派出：K01 重试次数 0；K11 仅 1 次；再重试返回空
+CHECK OK   回滚释放占用：K12 回滚后 D12=0
+CHECK OK   超时释放预占：K13 扫描后 D13=0
+CHECK OK   同一截止只转一次人工：ManualList=[K12 K13]，重复扫描返回空
+CHECK OK   人工指派不重开批次：AssignManual 后 BatchState 仍为 manual
+CHECK OK   清单顺序按加入顺序：failed=[K12] manual=[K12 K13]
+
+RESULT: ALL CHECKS PASSED
