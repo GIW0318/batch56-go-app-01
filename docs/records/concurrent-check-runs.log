@@ -1,0 +1,55 @@
+--- iteration 1
+burst: workers=8 winners=1 pending=7 unexpected=0 taskCount=1 visible=2
+winner task: id=1 from=2 to=1 status=pushing
+cursor web     pushed=0 acked=0 total=3
+cursor app     pushed=0 acked=0 total=3
+cursor mobile  pushed=0 acked=0 total=3
+cursor kiosk   pushed=0 acked=0 total=3
+gate check: second StartRepush while half-applied -> ErrRepushPending
+abort check: task status=aborted, visible stays 2
+RESULT: PASS - eight concurrent starts established exactly one task
+exit=0
+--- iteration 2
+burst: workers=8 winners=1 pending=7 unexpected=0 taskCount=1 visible=2
+winner task: id=1 from=2 to=1 status=pushing
+cursor web     pushed=0 acked=0 total=3
+cursor app     pushed=0 acked=0 total=3
+cursor mobile  pushed=0 acked=0 total=3
+cursor kiosk   pushed=0 acked=0 total=3
+gate check: second StartRepush while half-applied -> ErrRepushPending
+abort check: task status=aborted, visible stays 2
+RESULT: PASS - eight concurrent starts established exactly one task
+exit=0
+--- iteration 3
+burst: workers=8 winners=1 pending=7 unexpected=0 taskCount=1 visible=2
+winner task: id=1 from=2 to=1 status=pushing
+cursor web     pushed=0 acked=0 total=3
+cursor app     pushed=0 acked=0 total=3
+cursor mobile  pushed=0 acked=0 total=3
+cursor kiosk   pushed=0 acked=0 total=3
+gate check: second StartRepush while half-applied -> ErrRepushPending
+abort check: task status=aborted, visible stays 2
+RESULT: PASS - eight concurrent starts established exactly one task
+exit=0
+--- iteration 4
+burst: workers=8 winners=1 pending=7 unexpected=0 taskCount=1 visible=2
+winner task: id=1 from=2 to=1 status=pushing
+cursor web     pushed=0 acked=0 total=3
+cursor app     pushed=0 acked=0 total=3
+cursor mobile  pushed=0 acked=0 total=3
+cursor kiosk   pushed=0 acked=0 total=3
+gate check: second StartRepush while half-applied -> ErrRepushPending
+abort check: task status=aborted, visible stays 2
+RESULT: PASS - eight concurrent starts established exactly one task
+exit=0
+--- iteration 5
+burst: workers=8 winners=1 pending=7 unexpected=0 taskCount=1 visible=2
+winner task: id=1 from=2 to=1 status=pushing
+cursor web     pushed=0 acked=0 total=3
+cursor app     pushed=0 acked=0 total=3
+cursor mobile  pushed=0 acked=0 total=3
+cursor kiosk   pushed=0 acked=0 total=3
+gate check: second StartRepush while half-applied -> ErrRepushPending
+abort check: task status=aborted, visible stays 2
+RESULT: PASS - eight concurrent starts established exactly one task
+exit=0
