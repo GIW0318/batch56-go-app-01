@@ -1,0 +1,70 @@
+### captured at (UTC): 2026-12-02T18:14:36Z
+### real rotation (1->2) and retirement (1) review
+### command: go run ./verify/e2e
+
+== 0. initial vault state ==
+  PASS: CurrentMaster() = 1 (got 1)
+== 1. three-month-old contract wrapped under master v1 ==
+  PASS: contract envelope MasterVersion = 1 (got 1)
+  PASS: contract envelope ObjectVersion = 1 (got 1)
+  PASS: wrapped material and key digest recorded
+  PASS: Unwrap returns the original contract data key
+  PASS: VerifyEnvelope accepts the fresh v1 envelope
+== 2. two old invoices go to the recycle bin while still on v1 ==
+  PASS: RecycleObject(missing) -> envelope: object not found
+  PASS: CountWrapped(1) = 3 with 2 recycled objects (got 3)
+== 3. REAL ROTATION: master 1 -> 2 ==
+  PASS: CurrentMaster() = 2 after rotation (got 2)
+  PASS: RotateMaster(same version) -> envelope: master version must increase
+  PASS: RotateMaster(backwards) -> envelope: master version must increase
+== 4. new upload is wrapped only with the new master v2 ==
+  PASS: new write MasterVersion = 2 (got 2)
+  PASS: WrapKey(same object twice) -> envelope: object already wrapped
+  PASS: WrapKey(empty id) -> envelope: empty object id
+  PASS: WrapKey(empty data key) -> envelope: empty data key
+== 5. old v1 objects (incl. recycled) stay readable before retirement ==
+  PASS: old contract still opens to its original key
+  PASS: recycled invoice-a still opens
+  PASS: recycled invoice-b still opens
+  PASS: CountWrapped(1) = 3 after rotation (got 3)
+  PASS: CountWrapped(2) = 1 (new upload) (got 1)
+  PASS: ListStale sorted with recycled included: [contract-2025-q3 recycled-invoice-a recycled-invoice-b]
+== 6. idempotent rewrap of the contract (same expected version twice) ==
+  PASS: rewrapped envelope MasterVersion = 2 (got 2)
+  PASS: object version advanced 1 -> 2 (got 2)
+  PASS: KeyDigest unchanged by rewrap (data key preserved)
+  PASS: duplicate submission returns the identical envelope value
+  PASS: replayed envelope carries the same wrapped material (no second package)
+  PASS: rewrapped envelope opens to the same contract data key
+  PASS: VerifyEnvelope accepts rewrapped envelope
+  PASS: CountWrapped(1) = 2 (the two recycled objects) (got 2)
+  PASS: CountWrapped(2) = 2 (upload + contract) (got 2)
+  PASS: RewrapObject(expected 0, behind current 2) -> envelope: object version does not match
+  PASS: RewrapObject(expected 3, ahead of current 2) -> envelope: object version does not match
+  PASS: RewrapObject(missing) -> envelope: object not found
+== 7. RewrapBatch cap and cross-round leftover on a separate vault ==
+  PASS: batch round 1 rewrapped 2 (got 2)
+  PASS: CountWrapped(1) = 4 after round 1 (got 4)
+  PASS: batch round 2 rewrapped 2 (got 2)
+  PASS: CountWrapped(1) = 2 after round 2 (got 2)
+  PASS: batch round 3 rewrapped the 2 leftovers (got 2)
+  PASS: CountWrapped(1) = 0 after all rounds (got 0)
+  PASS: RewrapBatch(0) -> envelope: invalid rewrap batch limit
+== 8. retirement gates use the same recycle-aware count ==
+  PASS: RetireMaster(1) while 2 recycled objects still wrapped -> envelope: master version still wraps objects
+  PASS: CurrentMaster stays 2 after rejected retirement
+  PASS: CountWrapped(1) still 2 after rejected retirement (got 2)
+  PASS: RetireMaster(current v2) -> envelope: master version is still current
+  PASS: RetireMaster(unknown v99) -> envelope: master version not found
+== 9. purge the recycle-bin objects; only purge removes them from counts ==
+  PASS: PurgeObject(purged again) -> envelope: object not found
+  PASS: CountWrapped(1) = 0 after purge (got 0)
+  PASS: ListStale empty after all active envelopes on v2: []
+== 10. REAL RETIREMENT of master v1 and post-retirement read gate ==
+  PASS: Unwrap original v1 envelope after retirement -> envelope: master version already retired
+  PASS: v2 new upload still unwraps after v1 retirement
+  PASS: rewrapped contract still opens after v1 retirement
+  PASS: VerifyEnvelope detects tampered material -> envelope: envelope failed verification
+  PASS: VerifyEnvelope unknown master version -> envelope: master version not found
+
+E2E RESULT: ALL CHECKS PASSED

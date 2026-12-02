@@ -1,0 +1,48 @@
+### captured at (UTC): 2026-12-02T18:14:36Z
+### host: Linux CHINAMI-BDKQJLG 6.18.33.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun 18 21:54:43 UTC 2026 x86_64 GNU/Linux
+### go: go version go1.23.4 linux/amd64
+
+===== gofmt -l . (no files listed means formatted) =====
+(gofmt check done)
+
+===== go vet ./... =====
+go vet OK
+
+===== go build ./... =====
+go build OK
+
+===== go test ./... -v -count=1 =====
+?   	gsb/batch56-go-app-filevault-07	[no test files]
+?   	gsb/batch56-go-app-filevault-07/verify/e2e	[no test files]
+=== RUN   TestNewVaultStartsOnMasterOne
+--- PASS: TestNewVaultStartsOnMasterOne (0.00s)
+=== RUN   TestWrapRejectsInvalidInput
+--- PASS: TestWrapRejectsInvalidInput (0.00s)
+=== RUN   TestUnwrapReturnsOriginalKey
+--- PASS: TestUnwrapReturnsOriginalKey (0.00s)
+=== RUN   TestUnwrapUnknownMasterVersion
+--- PASS: TestUnwrapUnknownMasterVersion (0.00s)
+=== RUN   TestRotationKeepsOldObjectsReadable
+--- PASS: TestRotationKeepsOldObjectsReadable (0.00s)
+=== RUN   TestRotateRejectsNonIncreasingVersion
+--- PASS: TestRotateRejectsNonIncreasingVersion (0.00s)
+=== RUN   TestRetireRejectedWhileObjectsWrapped
+--- PASS: TestRetireRejectedWhileObjectsWrapped (0.00s)
+=== RUN   TestRetireSucceedsWhenNothingWrapped
+--- PASS: TestRetireSucceedsWhenNothingWrapped (0.00s)
+=== RUN   TestRewrapMovesEnvelopeToLatest
+--- PASS: TestRewrapMovesEnvelopeToLatest (0.00s)
+=== RUN   TestRewrapIsIdempotentPerObjectVersion
+--- PASS: TestRewrapIsIdempotentPerObjectVersion (0.00s)
+=== RUN   TestRewrapRejectsStaleObjectVersion
+--- PASS: TestRewrapRejectsStaleObjectVersion (0.00s)
+=== RUN   TestListStaleIsSorted
+--- PASS: TestListStaleIsSorted (0.00s)
+=== RUN   TestRewrapBatchHonorsLimit
+--- PASS: TestRewrapBatchHonorsLimit (0.00s)
+=== RUN   TestVerifyEnvelopeRejectsTampering
+--- PASS: TestVerifyEnvelopeRejectsTampering (0.00s)
+=== RUN   TestCountWrappedPerVersion
+--- PASS: TestCountWrappedPerVersion (0.00s)
+PASS
+ok  	gsb/batch56-go-app-filevault-07/tests	0.003s
