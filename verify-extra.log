@@ -1,0 +1,26 @@
+## Extra self-verification (temporary scratch tests, removed after recording)
+Date CST: 2026-12-03 04:08:54 CST | go version go1.23.4 linux/amd64
+
+### go test -race -count=3 -run TestZZ -v .
+=== RUN   TestZZDeepSpecEdges
+--- PASS: TestZZDeepSpecEdges (0.00s)
+=== RUN   TestZZBreakpointRedoChain
+--- PASS: TestZZBreakpointRedoChain (0.00s)
+=== RUN   TestZZConcurrentMixedPagingAndInvalidation
+--- PASS: TestZZConcurrentMixedPagingAndInvalidation (0.01s)
+=== RUN   TestZZDeepSpecEdges
+--- PASS: TestZZDeepSpecEdges (0.00s)
+=== RUN   TestZZBreakpointRedoChain
+--- PASS: TestZZBreakpointRedoChain (0.00s)
+=== RUN   TestZZConcurrentMixedPagingAndInvalidation
+--- PASS: TestZZConcurrentMixedPagingAndInvalidation (0.01s)
+=== RUN   TestZZDeepSpecEdges
+--- PASS: TestZZDeepSpecEdges (0.00s)
+=== RUN   TestZZBreakpointRedoChain
+--- PASS: TestZZBreakpointRedoChain (0.00s)
+=== RUN   TestZZConcurrentMixedPagingAndInvalidation
+--- PASS: TestZZConcurrentMixedPagingAndInvalidation (0.00s)
+PASS
+ok  	gsb/batch56-go-app-audit-05	1.034s
+
+### exit marker: 0

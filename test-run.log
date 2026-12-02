@@ -1,0 +1,64 @@
+==================================================================
+ AuditExportBinder / gsb/batch56-go-app-audit-05 - test record
+ Date UTC: 2026-12-02 20:08:15 | CST: 2026-12-03 04:08:15 CST
+ Toolchain: go version go1.23.4 linux/amd64
+ Scope: module root only; tests/test_audit_export_binder_test.go untouched
+==================================================================
+
+## 1) gofmt -l .  (expect empty)
+[gofmt listing above; empty = clean]
+
+## 2) go build ./...
+BUILD OK
+
+## 3) go vet ./...
+VET OK
+
+## 4) go test ./... -count=1 -v (acceptance suite)
+?   	gsb/batch56-go-app-audit-05	[no test files]
+=== RUN   TestStartExportPinsChainHeads
+--- PASS: TestStartExportPinsChainHeads (0.00s)
+=== RUN   TestStartExportRejectsUnknownTenant
+--- PASS: TestStartExportRejectsUnknownTenant (0.00s)
+=== RUN   TestStartExportRejectsEmptyTenants
+--- PASS: TestStartExportRejectsEmptyTenants (0.00s)
+=== RUN   TestStartExportRejectsDuplicateExport
+--- PASS: TestStartExportRejectsDuplicateExport (0.00s)
+=== RUN   TestStartExportRejectsEntryOverLimit
+--- PASS: TestStartExportRejectsEntryOverLimit (0.00s)
+=== RUN   TestNextPageReadsOnlyPinnedRange
+--- PASS: TestNextPageReadsOnlyPinnedRange (0.00s)
+=== RUN   TestNextPageCumulativeAndPages
+--- PASS: TestNextPageCumulativeAndPages (0.00s)
+=== RUN   TestNextPagePageLimit
+--- PASS: TestNextPagePageLimit (0.00s)
+=== RUN   TestNextPageNoMorePages
+--- PASS: TestNextPageNoMorePages (0.00s)
+=== RUN   TestInvalidatePageVoidsAndResumeRestarts
+--- PASS: TestInvalidatePageVoidsAndResumeRestarts (0.00s)
+=== RUN   TestResumeWithDivergedHeadRejected
+--- PASS: TestResumeWithDivergedHeadRejected (0.00s)
+=== RUN   TestSealBlocksFurtherPages
+--- PASS: TestSealBlocksFurtherPages (0.00s)
+=== RUN   TestCancelExportBlocksFurtherPages
+--- PASS: TestCancelExportBlocksFurtherPages (0.00s)
+=== RUN   TestUnknownPageAndExportRejected
+--- PASS: TestUnknownPageAndExportRejected (0.00s)
+=== RUN   TestConcurrentNextPageAssignsUniquePages
+--- PASS: TestConcurrentNextPageAssignsUniquePages (0.00s)
+PASS
+ok  	gsb/batch56-go-app-audit-05/tests	0.003s
+
+## 5) go test -race ./... -count=1 (race detector)
+?   	gsb/batch56-go-app-audit-05	[no test files]
+ok  	gsb/batch56-go-app-audit-05/tests	1.011s
+
+## 6) concurrency stress: race + 50 repeats of unique-page test
+ok  	gsb/batch56-go-app-audit-05/tests	1.034s
+
+## 7) full suite repeated 10x (determinism)
+?   	gsb/batch56-go-app-audit-05	[no test files]
+ok  	gsb/batch56-go-app-audit-05/tests	0.007s
+
+==================================================================
+ END OF RECORD

@@ -1,0 +1,96 @@
+{
+  "title": "AuditExportBinder one-page export manifest sample",
+  "generated_at_utc": "2026-12-02T20:07:44Z",
+  "module": "gsb/batch56-go-app-audit-05",
+  "scenario": "Two tenant chains pinned at acceptance; all 5 frozen entries fit pageSize=10 on a single page. The entry appended after StartExport is outside the pinned range and must not appear in the delivered page.",
+  "manifest_at_acceptance": {
+    "export_id": "EXP-2026Q3-AUDIT-05",
+    "state": "paging",
+    "sealed": false,
+    "tenant_heads_pinned_at_acceptance": {
+      "tenant-audit": "8ec56b34f052bd9b44dc5ef86793d8c664d6fef5e92ae31a3d8c19c98622293a",
+      "tenant-billing": "973609ff93ade3e3f8b9f6bef4434df9d01acf8da61bbf22ee97b51f07f61c85"
+    },
+    "total_pinned_entries": 5,
+    "page_records": 0,
+    "max_pages": 5,
+    "max_entries": 100,
+    "page_size": 10
+  },
+  "one_page_delivery": {
+    "export_id": "EXP-2026Q3-AUDIT-05",
+    "page_no": 1,
+    "status": "taken",
+    "entries": [
+      {
+        "tenant": "tenant-billing",
+        "entry_id": "audit-entry-1",
+        "payload": "invoice-2026q3-001 issued"
+      },
+      {
+        "tenant": "tenant-billing",
+        "entry_id": "audit-entry-2",
+        "payload": "invoice-2026q3-002 settled"
+      },
+      {
+        "tenant": "tenant-billing",
+        "entry_id": "audit-entry-3",
+        "payload": "payment-2026q3-009 matched"
+      },
+      {
+        "tenant": "tenant-audit",
+        "entry_id": "audit-entry-4",
+        "payload": "access-review-2026q3 completed"
+      },
+      {
+        "tenant": "tenant-audit",
+        "entry_id": "audit-entry-5",
+        "payload": "chain-head-verify ok"
+      }
+    ],
+    "tail_digest": "c35964311440d3ec10a40a9675d6cf2cfe2797dba3c9e93328441b0c9cec9b2c",
+    "cumulative_entries": 5
+  },
+  "list_pages": [
+    {
+      "export_id": "EXP-2026Q3-AUDIT-05",
+      "page_no": 1,
+      "status": "taken",
+      "entries": [
+        {
+          "tenant": "tenant-billing",
+          "entry_id": "audit-entry-1",
+          "payload": "invoice-2026q3-001 issued"
+        },
+        {
+          "tenant": "tenant-billing",
+          "entry_id": "audit-entry-2",
+          "payload": "invoice-2026q3-002 settled"
+        },
+        {
+          "tenant": "tenant-billing",
+          "entry_id": "audit-entry-3",
+          "payload": "payment-2026q3-009 matched"
+        },
+        {
+          "tenant": "tenant-audit",
+          "entry_id": "audit-entry-4",
+          "payload": "access-review-2026q3 completed"
+        },
+        {
+          "tenant": "tenant-audit",
+          "entry_id": "audit-entry-5",
+          "payload": "chain-head-verify ok"
+        }
+      ],
+      "tail_digest": "c35964311440d3ec10a40a9675d6cf2cfe2797dba3c9e93328441b0c9cec9b2c",
+      "cumulative_entries": 5
+    }
+  ],
+  "entry_appended_after_acceptance_excluded": {
+    "tenant": "tenant-billing",
+    "entry_id": "audit-entry-6",
+    "payload": "invoice-2026q4-0001 issued AFTER acceptance"
+  },
+  "export_state_after_delivery": "paging"
+}
