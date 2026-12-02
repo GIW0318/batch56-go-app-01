@@ -1,0 +1,52 @@
+=== RUN   TestManualFieldGranularDiffAddDeleteEqual
+--- PASS: TestManualFieldGranularDiffAddDeleteEqual (0.00s)
+=== RUN   TestManualVerifyDeltaDoesNotMutate
+--- PASS: TestManualVerifyDeltaDoesNotMutate (0.00s)
+=== RUN   TestManualLimitOneAndNoRollback
+--- PASS: TestManualLimitOneAndNoRollback (0.00s)
+=== RUN   TestManualDraftAndPendingStateGates
+--- PASS: TestManualDraftAndPendingStateGates (0.00s)
+=== RUN   TestManualValidationAndNoHistory
+--- PASS: TestManualValidationAndNoHistory (0.00s)
+=== RUN   TestManualConcurrentReopenSingleWinner
+--- PASS: TestManualConcurrentReopenSingleWinner (0.00s)
+=== RUN   TestManualConcurrentResubmitManyWorkers
+--- PASS: TestManualConcurrentResubmitManyWorkers (0.00s)
+=== RUN   TestManualConcurrentEditAndResubmitRace
+--- PASS: TestManualConcurrentEditAndResubmitRace (0.00s)
+=== RUN   TestManualDefensiveCopies
+--- PASS: TestManualDefensiveCopies (0.00s)
+PASS
+ok  	gsb/batch56-go-app-workflow-05	1.054s
+=== RUN   TestCreateDocumentRejectsDuplicate
+--- PASS: TestCreateDocumentRejectsDuplicate (0.00s)
+=== RUN   TestSubmitRecordsBaseline
+--- PASS: TestSubmitRecordsBaseline (0.00s)
+=== RUN   TestResubmitRejectsUndeclaredChange
+--- PASS: TestResubmitRejectsUndeclaredChange (0.00s)
+=== RUN   TestResubmitDeclaredChangeAccepted
+--- PASS: TestResubmitDeclaredChangeAccepted (0.00s)
+=== RUN   TestResubmitWithoutDeclarationRejected
+--- PASS: TestResubmitWithoutDeclarationRejected (0.00s)
+=== RUN   TestResubmitLimitEnforced
+--- PASS: TestResubmitLimitEnforced (0.00s)
+=== RUN   TestLimitReachedFlag
+--- PASS: TestLimitReachedFlag (0.00s)
+=== RUN   TestApprovedNodeNotReopenedByResubmit
+--- PASS: TestApprovedNodeNotReopenedByResubmit (0.00s)
+=== RUN   TestReopenNodeMarksReopened
+--- PASS: TestReopenNodeMarksReopened (0.00s)
+=== RUN   TestReopenUnknownNodeRejected
+--- PASS: TestReopenUnknownNodeRejected (0.00s)
+=== RUN   TestReopenOnlyApprovedNode
+--- PASS: TestReopenOnlyApprovedNode (0.00s)
+=== RUN   TestVerifyDeltaReportsUndeclaredAndUnchanged
+--- PASS: TestVerifyDeltaReportsUndeclaredAndUnchanged (0.00s)
+=== RUN   TestGetDiffSummaryMatchesAcceptedResubmit
+--- PASS: TestGetDiffSummaryMatchesAcceptedResubmit (0.00s)
+=== RUN   TestListHistoryOrderAndExplainReject
+--- PASS: TestListHistoryOrderAndExplainReject (0.00s)
+=== RUN   TestConcurrentResubmitSingleAccepted
+--- PASS: TestConcurrentResubmitSingleAccepted (0.00s)
+PASS
+ok  	gsb/batch56-go-app-workflow-05/tests	1.014s
