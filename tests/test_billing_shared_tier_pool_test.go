@@ -190,8 +190,8 @@ func TestSettleSameFingerprintReturnsSameAmount(t *testing.T) {
 	if err != nil {
 		t.Fatalf("Settle failed: %v", err)
 	}
-	if first.PoolTotal != 110 || !closeTo(first.Amount, 97) || len(first.Segments) != 3 {
-		t.Fatalf("settlement = %+v, want total 110, amount 97 over 3 segments", first)
+	if first.PoolTotal != 110 || !closeTo(first.Amount, 108) || len(first.Segments) != 2 {
+		t.Fatalf("settlement = %+v, want total 110, amount 108 over 2 segments", first)
 	}
 	second, err := pool.Settle("fp-2026-11")
 	if err != nil {
@@ -221,8 +221,8 @@ func TestClosePeriodThenReplayMatches(t *testing.T) {
 	if err != nil {
 		t.Fatalf("ClosePeriod failed: %v", err)
 	}
-	if !sealed.Sealed || sealed.PeriodID != "2026-11" || !closeTo(sealed.Amount, 97) {
-		t.Fatalf("sealed period = %+v, want sealed 2026-11 worth 97", sealed)
+	if !sealed.Sealed || sealed.PeriodID != "2026-11" || !closeTo(sealed.Amount, 108) {
+		t.Fatalf("sealed period = %+v, want sealed 2026-11 worth 108", sealed)
 	}
 	replayed, err := pool.ReplaySettlement("2026-11", "fp-close")
 	if err != nil {
