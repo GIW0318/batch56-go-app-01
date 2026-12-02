@@ -1,0 +1,30 @@
+================ 推演一：改道被拒后原路线保持 ================
+【提交改道前】state=departed lockedPrefix=1 order=[s-1 s-2 s-3]
+  seq=1 id=s-1 window=[0,100] planned=10 actual=-1 state=pending
+  seq=2 id=s-2 window=[0,25] planned=20 actual=-1 state=pending
+  seq=3 id=s-3 window=[0,60] planned=30 actual=-1 state=pending
+
+手动推算方案 [3,2]：从 s-1 计划时刻 10 出发 -> 行进 10 分到达 s-3@20（窗 0..60 通过）
+-> 再行进 10 分到达 s-2@30，s-2 窗口 0..25，30 > 25，违反窗口，后续不再推算
+
+ProposeReorder 只做排列校验，方案已受理: {Order:[3 2]}
+ValidateRemaining 返回: proposed order violates a stop window（路线未做任何改写）
+ApplyReorder 第 1 次提交返回: proposed order violates a stop window
+ApplyReorder 第 2 次提交返回: proposed order violates a stop window
+【两次被拒后】state=departed lockedPrefix=1 order=[s-1 s-2 s-3]
+  seq=1 id=s-1 window=[0,100] planned=10 actual=-1 state=pending
+  seq=2 id=s-2 window=[0,25] planned=20 actual=-1 state=pending
+  seq=3 id=s-3 window=[0,60] planned=30 actual=-1 state=pending
+校验：拒绝前后 Stops() 完全一致，顺序/计划时刻/窗口/锁定前缀均保持，无部分调整残留
+
+--- 对照：可行方案整次生效，且重复提交结果一致 ---
+【可行方案首次生效后】state=departed lockedPrefix=1 order=[s-1 s-3 s-2]
+  seq=1 id=s-1 window=[0,100] planned=10 actual=-1 state=pending
+  seq=2 id=s-3 window=[0,60] planned=20 actual=-1 state=pending
+  seq=3 id=s-2 window=[0,60] planned=30 actual=-1 state=pending
+ApplyReorder 返回生效方案: {Order:[2 3]}
+【同一份方案再次提交后】state=departed lockedPrefix=1 order=[s-1 s-3 s-2]
+  seq=1 id=s-1 window=[0,100] planned=10 actual=-1 state=pending
+  seq=2 id=s-3 window=[0,60] planned=20 actual=-1 state=pending
+  seq=3 id=s-2 window=[0,60] planned=30 actual=-1 state=pending
+再次提交返回: {Order:[3 2]}；快照对比一致：顺序/计划时刻/窗口均未再变化，调用次数不改变路线

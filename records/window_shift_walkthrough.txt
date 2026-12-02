@@ -1,0 +1,30 @@
+================ 推演二：到站后的窗口顺延 ================
+【到站前（计划 20/40/60）】state=planned lockedPrefix=0 order=[s-1 s-2 s-3]
+  seq=1 id=s-1 window=[0,100] planned=20 actual=-1 state=pending
+  seq=2 id=s-2 window=[20,120] planned=40 actual=-1 state=pending
+  seq=3 id=s-3 window=[40,140] planned=60 actual=-1 state=pending
+
+ArriveStop(1,45) -> actual=45 state=arrived，s-1 并入已出发段，lockedPrefix=1
+跳站到达 s-3 返回: stop cannot be arrived out of visit order（到站按序号单调推进）
+对未到达的 s-2 调用 ShiftWindows 返回: referenced stop has not arrived
+
+偏移 = 实际 45 - 计划 20 = +25，被顺延站点 2 个：
+  seq=2 id=s-2 窗口整体平移至 [45,145]，计划时刻平移至 65
+  seq=3 id=s-3 窗口整体平移至 [65,165]，计划时刻平移至 85
+【顺延后（s-1 记录不改）】state=departed lockedPrefix=1 order=[s-1 s-2 s-3]
+  seq=1 id=s-1 window=[0,100] planned=20 actual=45 state=arrived
+  seq=2 id=s-2 window=[45,145] planned=65 actual=-1 state=pending
+  seq=3 id=s-3 window=[65,165] planned=85 actual=-1 state=pending
+校验：s-1 原记录保持；s-2/s-3 两个边界与计划时刻使用同一 +25 偏移，open<=close 仍成立，顺序不变
+
+--- 重复上报与并发上报：同一站点只记一次 ---
+重复上报 s-1@50 -> actual 更新为 50，state=arrived；lockedPrefix 仍为 1，下一未到站仍是 s-2
+【20 个并发重复上报后】state=departed lockedPrefix=1 order=[s-1 s-2 s-3]
+  seq=1 id=s-1 window=[0,100] planned=20 actual=50 state=arrived
+  seq=2 id=s-2 window=[45,145] planned=65 actual=-1 state=pending
+  seq=3 id=s-3 window=[65,165] planned=85 actual=-1 state=pending
+校验：lockedPrefix 仍为 1，s-2 仍 pending，同一站点未记两次、未跳段
+
+--- 负偏移：早到导致窗口整体回移 ---
+偏移 = 实际 10 - 计划 20 = -10，回移站点 1 个：
+  seq=2 id=e-2 窗口回移至 [20,110]，计划时刻回移至 30（open<=close 保持，顺序不变）
