@@ -2,12 +2,13 @@ package task
 
 import (
 	"errors"
+	"fmt"
+	"math"
+	"strings"
 	"sync"
 )
 
 var (
-	errNotImplemented = errors.New("not implemented")
-
 	ErrInvalidConfig   = errors.New("invalid scheduler configuration")
 	ErrInvalidOrder    = errors.New("invalid payment order")
 	ErrOrderExists     = errors.New("payment order already opened")
@@ -117,70 +118,372 @@ type TimeoutCloseScheduler struct {
 // NewTimeoutCloseScheduler builds a scheduler with a grace window and a
 // supplement attempt limit.
 func NewTimeoutCloseScheduler(graceMillis int64, maxSupplements int) (*TimeoutCloseScheduler, error) {
-	return nil, errNotImplemented
+	if graceMillis <= 0 || maxSupplements < 0 {
+		return nil, ErrInvalidConfig
+	}
+	return &TimeoutCloseScheduler{
+		graceMillis:    graceMillis,
+		maxSupplements: maxSupplements,
+		orders:         make(map[string]*orderState),
+		refunds:        make(map[string][]RefundEntry),
+		supplementReqs: make(map[string]map[string]PaymentAttempt),
+	}, nil
 }
 
 // OpenOrder registers a payment order in the pending state.
 func (s *TimeoutCloseScheduler) OpenOrder(orderID, businessOrder string, amount int64) (PaymentOrder, error) {
-	return PaymentOrder{}, errNotImplemented
+	if strings.TrimSpace(orderID) == "" || strings.TrimSpace(businessOrder) == "" || amount <= 0 {
+		return PaymentOrder{}, ErrInvalidOrder
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	if _, exists := s.orders[orderID]; exists {
+		return PaymentOrder{}, ErrOrderExists
+	}
+
+	state := &orderState{order: PaymentOrder{
+		OrderID:       orderID,
+		BusinessOrder: businessOrder,
+		Amount:        amount,
+		Status:        OrderPending,
+		Version:       1,
+	}}
+	s.orders[orderID] = state
+	s.orderIDs = append(s.orderIDs, orderID)
+	return state.order, nil
 }
 
 // ScheduleDeadline attaches a deadline and the derived grace deadline.
 func (s *TimeoutCloseScheduler) ScheduleDeadline(orderID string, deadline int64) (CloseTask, error) {
-	return CloseTask{}, errNotImplemented
+	if deadline <= 0 || deadline > math.MaxInt64-s.graceMillis {
+		return CloseTask{}, ErrInvalidDeadline
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return CloseTask{}, err
+	}
+	if err := requireNotTerminal(state); err != nil {
+		return CloseTask{}, err
+	}
+
+	state.order.Deadline = deadline
+	state.order.GraceUntil = deadline + s.graceMillis
+	state.order.Version++
+	return CloseTask{
+		OrderID:    orderID,
+		Deadline:   state.order.Deadline,
+		GraceUntil: state.order.GraceUntil,
+		Version:    state.order.Version,
+	}, nil
 }
 
 // SweepExpired moves due orders into channel query or grace exhaustion.
 func (s *TimeoutCloseScheduler) SweepExpired(now int64) []string {
-	return nil
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	swept := make([]string, 0)
+	for _, orderID := range s.orderIDs {
+		state := s.orders[orderID]
+		switch {
+		case state.order.Status == OrderPending &&
+			state.order.Deadline > 0 &&
+			state.order.Deadline <= now:
+			state.order.Status = OrderQuerying
+			state.order.Version++
+			swept = append(swept, orderID)
+		case state.order.Status == OrderGrace &&
+			state.order.GraceUntil > 0 &&
+			state.order.GraceUntil <= now:
+			state.order.Status = OrderGraceExpired
+			state.order.Version++
+			swept = append(swept, orderID)
+		}
+	}
+	return swept
 }
 
 // QueryChannel records one channel verdict for an expired order.
 func (s *TimeoutCloseScheduler) QueryChannel(orderID, verdict string) (PaymentOrder, error) {
-	return PaymentOrder{}, errNotImplemented
+	switch verdict {
+	case VerdictAccepted, VerdictNotAccepted, VerdictTimeout:
+	default:
+		return PaymentOrder{}, ErrInvalidVerdict
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return PaymentOrder{}, err
+	}
+	if err := requireNotTerminal(state); err != nil {
+		return PaymentOrder{}, err
+	}
+	if state.order.Status != OrderQuerying {
+		return PaymentOrder{}, ErrQueryNotAllowed
+	}
+
+	state.order.Conclusion = verdict
+	switch verdict {
+	case VerdictAccepted:
+		state.order.Status = OrderPaid
+	case VerdictTimeout:
+		state.order.Status = OrderGraceTimeout
+	case VerdictNotAccepted:
+		state.order.Status = OrderQuerying
+	}
+	state.order.Version++
+	return state.order, nil
 }
 
 // EnterGrace consumes the single grace period after a query timeout.
 func (s *TimeoutCloseScheduler) EnterGrace(orderID string) (PaymentOrder, error) {
-	return PaymentOrder{}, errNotImplemented
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return PaymentOrder{}, err
+	}
+	if err := requireNotTerminal(state); err != nil {
+		return PaymentOrder{}, err
+	}
+	if state.order.GraceUsed || state.order.Status == OrderGrace || state.order.Status == OrderGraceExpired {
+		return PaymentOrder{}, ErrGraceExhausted
+	}
+	if state.order.Status != OrderGraceTimeout {
+		return PaymentOrder{}, ErrGraceNotAllowed
+	}
+
+	state.order.Status = OrderGrace
+	state.order.GraceUsed = true
+	state.order.Version++
+	return state.order, nil
 }
 
 // CloseIfUnpaid closes an order only with a conclusion or exhausted grace.
 func (s *TimeoutCloseScheduler) CloseIfUnpaid(orderID string, expectedVersion int) (PaymentOrder, error) {
-	return PaymentOrder{}, errNotImplemented
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return PaymentOrder{}, err
+	}
+	if err := requireNotTerminal(state); err != nil {
+		return PaymentOrder{}, err
+	}
+	if state.order.Version != expectedVersion {
+		return PaymentOrder{}, ErrVersionConflict
+	}
+
+	reason := ""
+	switch {
+	case state.order.Status == OrderGraceExpired:
+		reason = ReasonGraceExhausted
+	case state.order.Conclusion == VerdictNotAccepted:
+		reason = ReasonNotAccepted
+	default:
+		return PaymentOrder{}, ErrQueryRequired
+	}
+
+	state.order.Status = OrderClosed
+	state.closeReason = reason
+	state.order.Version++
+	return state.order, nil
 }
 
 // CancelClose cancels a pending close and returns the order to pending.
 func (s *TimeoutCloseScheduler) CancelClose(orderID string) (PaymentOrder, error) {
-	return PaymentOrder{}, errNotImplemented
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return PaymentOrder{}, err
+	}
+	if err := requireNotTerminal(state); err != nil {
+		return PaymentOrder{}, err
+	}
+	if state.order.Status != OrderQuerying {
+		return PaymentOrder{}, ErrNoClosePending
+	}
+
+	state.order.Status = OrderPending
+	state.order.Deadline = 0
+	state.order.GraceUntil = 0
+	state.order.GraceUsed = false
+	state.order.Conclusion = ""
+	state.closeReason = ""
+	state.order.Version++
+	return state.order, nil
 }
 
 // ConfirmSuccess records a channel payment success under a version check.
 func (s *TimeoutCloseScheduler) ConfirmSuccess(orderID string, expectedVersion int) (PaymentOrder, error) {
-	return PaymentOrder{}, errNotImplemented
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return PaymentOrder{}, err
+	}
+	if err := requireNotTerminal(state); err != nil {
+		return PaymentOrder{}, err
+	}
+	if state.order.Version != expectedVersion {
+		return PaymentOrder{}, ErrVersionConflict
+	}
+
+	state.order.Status = OrderPaid
+	state.order.Conclusion = VerdictAccepted
+	state.order.Version++
+	return state.order, nil
 }
 
 // ConfirmLateSuccess books a success notification that arrived after close.
 func (s *TimeoutCloseScheduler) ConfirmLateSuccess(orderID, notifyID string) (RefundEntry, error) {
-	return RefundEntry{}, errNotImplemented
+	if strings.TrimSpace(orderID) == "" || strings.TrimSpace(notifyID) == "" {
+		return RefundEntry{}, ErrInvalidNotify
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return RefundEntry{}, err
+	}
+	if state.order.Status != OrderClosed {
+		return RefundEntry{}, ErrOrderNotClosed
+	}
+
+	for _, entry := range s.refunds[orderID] {
+		if entry.NotifyID == notifyID {
+			return entry, nil
+		}
+	}
+
+	entry := RefundEntry{
+		OrderID:  orderID,
+		NotifyID: notifyID,
+		Amount:   state.order.Amount,
+		Status:   "pending-refund",
+	}
+	s.refunds[orderID] = append(s.refunds[orderID], entry)
+	return entry, nil
 }
 
 // ReopenForSupplement opens one supplement attempt before close.
 func (s *TimeoutCloseScheduler) ReopenForSupplement(orderID, requestID string) (PaymentAttempt, error) {
-	return PaymentAttempt{}, errNotImplemented
+	if strings.TrimSpace(orderID) == "" || strings.TrimSpace(requestID) == "" {
+		return PaymentAttempt{}, ErrInvalidRequest
+	}
+
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return PaymentAttempt{}, err
+	}
+
+	if requests := s.supplementReqs[orderID]; requests != nil {
+		if attempt, exists := requests[requestID]; exists {
+			return attempt, nil
+		}
+	} else {
+		s.supplementReqs[orderID] = make(map[string]PaymentAttempt)
+	}
+	if err := requireNotTerminal(state); err != nil {
+		return PaymentAttempt{}, err
+	}
+	if state.order.Supplements >= s.maxSupplements {
+		return PaymentAttempt{}, ErrSupplementLimit
+	}
+
+	state.order.Supplements++
+	state.order.Version++
+	attempt := PaymentAttempt{
+		AttemptID:     fmt.Sprintf("%s-supplement-%d", orderID, state.order.Supplements+1),
+		OrderID:       orderID,
+		BusinessOrder: state.order.BusinessOrder,
+		AttemptNo:     state.order.Supplements + 1,
+	}
+	s.supplementReqs[orderID][requestID] = attempt
+	return attempt, nil
 }
 
 // GetOrder returns one payment order copy.
 func (s *TimeoutCloseScheduler) GetOrder(orderID string) (PaymentOrder, error) {
-	return PaymentOrder{}, errNotImplemented
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return PaymentOrder{}, err
+	}
+	return state.order, nil
 }
 
 // ExplainClose returns the close reason of one closed order.
 func (s *TimeoutCloseScheduler) ExplainClose(orderID string) (CloseExplanation, error) {
-	return CloseExplanation{}, errNotImplemented
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	state, err := s.requireOrderLocked(orderID)
+	if err != nil {
+		return CloseExplanation{}, err
+	}
+	switch state.order.Status {
+	case OrderPaid:
+		return CloseExplanation{}, ErrOrderPaid
+	case OrderClosed:
+		return CloseExplanation{
+			OrderID:  orderID,
+			Reason:   state.closeReason,
+			Version:  state.order.Version,
+			Terminal: true,
+		}, nil
+	default:
+		return CloseExplanation{}, ErrOrderNotClosed
+	}
 }
 
 // Refunds lists the pending refund entries of one order.
 func (s *TimeoutCloseScheduler) Refunds(orderID string) []RefundEntry {
-	return nil
+	s.mu.Lock()
+	defer s.mu.Unlock()
+
+	entries := s.refunds[orderID]
+	result := make([]RefundEntry, len(entries))
+	copy(result, entries)
+	return result
+}
+
+func (s *TimeoutCloseScheduler) requireOrderLocked(orderID string) (*orderState, error) {
+	state, exists := s.orders[orderID]
+	if !exists {
+		return nil, ErrOrderNotFound
+	}
+	return state, nil
+}
+
+func requireNotTerminal(state *orderState) error {
+	switch state.order.Status {
+	case OrderPaid:
+		return ErrOrderPaid
+	case OrderClosed:
+		return ErrOrderClosed
+	default:
+		return nil
+	}
 }
